@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#10192c">
-    <meta name="description" content="18 kostenlose Browser-Spiele – direkt starten, ohne Installation.">
+    <meta name="description" content="20 kostenlose Browser-Spiele – direkt spielen oder als App installieren.">
     <title>Unsere Spielewelt</title>
     <style>
         :root {
@@ -86,6 +86,16 @@
         }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
     </style>
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" sizes="180x180">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spielewelt">
+<script defer src="pwa/install.js"></script>
+<link rel="stylesheet" href="pwa/install.css">
 </head>
 <body>
 <main class="container">
@@ -93,9 +103,17 @@
     <h1>Was spielen wir heute?</h1>
     <p class="intro">Wähle ein Spiel aus und leg direkt los. Für eine kurze Denkpause, eine knifflige Herausforderung oder einfach eine Runde zwischendurch.</p>
 
+    <section class="pwa-install" data-app-install aria-label="Spielewelt installieren">
+        <img src="icons/icon-192.png" width="53" height="53" alt="">
+        <div class="pwa-install-copy"><strong>Deine Spielewelt als App</strong><p>Direkt vom Home-Bildschirm oder Desktop starten.</p></div>
+        <button type="button" data-install-button hidden>App installieren</button>
+        <details data-install-help><summary>Installation über das Browsermenü</summary><p data-install-instructions>Wähle im Browsermenü „App installieren“ oder „Zum Startbildschirm hinzufügen“. Auf dem iPhone oder iPad öffne die Seite in Safari und wähle „Teilen“ → „Zum Home-Bildschirm“.</p></details>
+        <p data-install-status role="status" aria-live="polite"></p>
+    </section>
+
     <div class="section-top">
         <h2>Unsere Spiele</h2>
-        <span class="counter">18 Spiele</span>
+        <span class="counter">20 Spiele</span>
     </div>
 
     <!-- Statische Liste für GitHub Pages. Neue Spiele hier ergänzen. -->
@@ -140,6 +158,10 @@
             <div class="cover"><img src="numberlink/titel.jpg" alt="Titelbild von Numberlink" loading="lazy"></div>
             <div class="body"><div><h3 class="game-name">Numberlink</h3><div class="game-sub">Jetzt spielen</div></div><span class="arrow" aria-hidden="true">→</span></div>
         </a>
+        <a class="game-card" href="patches/index.html" aria-label="Patches spielen">
+            <div class="cover"><img src="patches/titel.jpg" alt="Titelbild von Patches" loading="lazy"></div>
+            <div class="body"><div><h3 class="game-name">Patches</h3><div class="game-sub">Jetzt spielen</div></div><span class="arrow" aria-hidden="true">→</span></div>
+        </a>
         <a class="game-card" href="queens/index.html" aria-label="Queens spielen">
             <div class="cover"><img src="queens/titel.jpg" alt="Titelbild von Queens" loading="lazy"></div>
             <div class="body"><div><h3 class="game-name">Queens</h3><div class="game-sub">Jetzt spielen</div></div><span class="arrow" aria-hidden="true">→</span></div>
@@ -164,6 +186,10 @@
             <div class="cover"><img src="tents/titel.jpg" alt="Titelbild von Tents" loading="lazy"></div>
             <div class="body"><div><h3 class="game-name">Tents</h3><div class="game-sub">Jetzt spielen</div></div><span class="arrow" aria-hidden="true">→</span></div>
         </a>
+        <a class="game-card" href="tetris-multiplayer/index.html" aria-label="Tetris Multiplayer spielen">
+            <div class="cover"><img src="tetris-multiplayer/titel.svg" alt="Titelbild von Tetris Multiplayer" loading="lazy"></div>
+            <div class="body"><div><h3 class="game-name">Tetris Multiplayer</h3><div class="game-sub">Jetzt spielen</div></div><span class="arrow" aria-hidden="true">→</span></div>
+        </a>
         <a class="game-card" href="tetris-puzzle/index.html" aria-label="Tetris Puzzle spielen">
             <div class="cover"><img src="tetris-puzzle/titel.svg" alt="Titelbild von Tetris Puzzle" loading="lazy"></div>
             <div class="body"><div><h3 class="game-name">Tetris Puzzle</h3><div class="game-sub">Jetzt spielen</div></div><span class="arrow" aria-hidden="true">→</span></div>
@@ -178,3 +204,4 @@
 </main>
 </body>
 </html>
+

@@ -159,3 +159,25 @@ node tests/tetris-integration.mjs
 ```
 
 `PHP_WASM_MODULES` kann auf ein separates `node_modules`-Verzeichnis zeigen. Die Integration prüft HTTP-Methode, JSON, Herkunftsschutz, persistente Raumdateien, Namensanzeige, Linienangriffe, erneute Zustellungen, späten Beitritt und das Verlassen des Raums.
+
+
+
+## Als App installieren (PWA)
+
+Die gesamte Spielewelt kann auf einem Smartphone oder Laptop installiert werden. Auf `index.php` und `start.html` gibt es eine Installationsschaltfläche. Wenn Chrome oder Edge eine direkte Installation anbietet, öffnet sie den Browserdialog. Sonst zeigt die Schaltfläche die passenden Schritte für das Browsermenü an. Auf iPhone und iPad: in Safari öffnen → Teilen → Zum Home-Bildschirm → Hinzufügen. In installierten Fenstern wird der Installationsbereich ausgeblendet.
+
+Die installierte App heißt **Unsere Spielewelt**, hat ein eigenes Icon und öffnet `start.html` ohne normale Browserleiste. Die Startseite enthält alle 20 vorhandenen Spiele. `start_url`, `scope` und Icon-Pfade im Manifest sind relativ; die Installation funktioniert damit sowohl im Web-Root als auch unter `/games/` oder einem GitHub-Pages-Projektpfad. Die PHP-Startseite erkennt weiterhin neue Spielordner automatisch; die statische Startseite muss bei neuen Spielen ergänzt werden.
+
+Für die Installation ist HTTPS erforderlich (für lokale Entwicklung geht auch localhost). Ob und wie ein Installationsdialog erscheint, entscheidet der Browser. Ein abgelehnter Dialog oder eine gesperrte Installation verhindert das Spielen im Browser nicht.
+
+Folgende Dateien mit auf den Webspace kopieren:
+
+- `manifest.webmanifest`, `sw.js` und `offline.html` im Projektstamm.
+- Die Verzeichnisse `icons/` und `pwa/`.
+- Die aktualisierten Start-, Highscore- und Spielseiten mit ihren Manifest- und Icon-Verweisen.
+
+PNG-Icons liegen in 192×192 und 512×512 Pixeln vor, zusätzlich ein maskierbares Android-Icon in 512×512, ein Apple-Touch-Icon in 180×180 und ein SVG-Favicon. Das maskierbare Icon hat einen vollständig deckenden Hintergrund; das Motiv bleibt im zentralen sicheren Bereich.
+
+Der Service Worker speichert ausschließlich die Offline-Hinweisseite. Spiele, PHP-Seiten, Highscores, Spielerlisten und Multiplayer-Nachrichten werden nicht zwischengespeichert. Dies ist eine Installationsfunktion, kein vollständiger Offline-Modus; zum Öffnen der Spiele ist weiterhin eine Verbindung nötig. Vorhandener lokaler Spielfortschritt bleibt erhalten. Updates des Workers warten, bis alte App-Fenster und Tabs geschlossen sind, statt laufende Spiele neu zu laden.
+
+Prüfungen ohne Zusatzpakete: `node --test tests/pwa.test.cjs`.

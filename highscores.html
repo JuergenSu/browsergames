@@ -1,3 +1,13 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Highscores · Spielewelt</title><link rel="stylesheet" href="highscore/page.css"><script defer src="highscore/client.js"></script><script defer src="highscore/leaderboard.js"></script></head>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Highscores · Spielewelt</title><link rel="stylesheet" href="highscore/page.css"><script defer src="highscore/client.js"></script><script defer src="highscore/leaderboard.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" sizes="180x180">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spielewelt">
+<script defer src="pwa/install.js"></script>
+</head>
 <body><main><nav><a href="./">← Alle Spiele</a><a id="play" href="./">Spiel starten →</a></nav><h1>Die besten 10</h1><p>Ranglisten je Spiel und Level. Zeit wird in Minuten:Sekunden angezeigt. Bei gleicher Hauptwertung entscheidet die schnellere Zeit, danach der frühere Eintrag. Jede abgeschlossene Runde zählt.</p><div class="filters"><label>Spiel<select id="game"></select></label><label>Level / Schwierigkeit<select id="level"></select></label><button id="refresh" type="button">Aktualisieren</button></div><p id="message" role="status" aria-live="polite">Highscores werden geladen …</p><div class="table-wrap"><table><thead><tr><th scope="col">Platz</th><th scope="col">Name</th><th scope="col" id="metric">Ergebnis</th><th scope="col">Erreicht am</th></tr></thead><tbody id="scores"></tbody></table></div><div data-player-profile></div></main></body></html>
+

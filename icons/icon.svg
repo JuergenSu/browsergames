@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+<title id="title">Spielewelt – Spielcontroller und Rätselblöcke</title>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#263d66"/><stop offset="1" stop-color="#10192c"/></linearGradient></defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<rect x="110" y="186" width="300" height="180" rx="68" fill="#080f20" opacity=".55"/>
+<rect x="100" y="172" width="312" height="176" rx="65" fill="#afc5ff"/>
+<rect x="111" y="181" width="290" height="146" rx="57" fill="#bdcfff"/>
+<path d="M172 215h29v26h26v29h-26v26h-29v-26h-26v-29h26z" fill="#263d66"/>
+<circle cx="322" cy="270" r="18" fill="#169b87"/><circle cx="360" cy="232" r="18" fill="#d67b48"/>
+<rect x="239" y="279" width="35" height="10" rx="5" fill="#738ac1"/>
+<rect x="208" y="116" width="27" height="27" rx="6" fill="#75dfc5"/><rect x="243" y="116" width="27" height="27" rx="6" fill="#f2cb76"/><rect x="278" y="116" width="27" height="27" rx="6" fill="#c6a0f4"/>
+</svg>

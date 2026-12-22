@@ -23,6 +23,15 @@ button,select{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:tra
 .note{background:#f3f8fb;color:#778da0;padding:13px;border-radius:13px;font-size:11px;line-height:1.65}.note strong{color:#497f9e}.progress{margin-top:22px;color:#668499;font-size:12px;font-weight:850;display:flex;justify-content:space-between}.bar{height:7px;margin-top:10px;border-radius:30px;background:#e7eff5;overflow:hidden}.bar span{display:block;height:100%;background:#4cadd0;width:0}.random{border-radius:12px;padding:12px;width:100%;margin-top:19px;color:#377f9c;background:#edf8fc;border:1px solid #bfdce9;font-weight:850}.foot{text-align:center;color:#a2b1c0;font-size:11px;margin-top:23px}
 @media(max-width:760px){.shell{max-width:655px;padding:16px 12px 30px}.top{margin-bottom:17px}.layout{grid-template-columns:1fr;gap:15px}.game,.side{padding:19px 15px}.logo{width:45px;height:45px;font-size:22px}.brand strong{font-size:21px}.back{font-size:11px;padding:9px 11px}.heading h1{font-size:20px}.stats{gap:6px}.stat{padding:9px 9px}.stat b{font-size:19px}.board-wrap{border-radius:13px;padding:7px}.cell{font-size:clamp(10px,calc(285px / var(--n) * .7),22px)}.btn{font-size:11px}.mode{padding:8px 12px}}@media(max-width:370px){.level-select{max-width:132px}.back{font-size:0}.back::after{content:'← Spiele';font-size:11px}.stat b{font-size:17px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" sizes="180x180">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spielewelt">
+<script defer src="../pwa/install.js"></script>
 </head>
 <body><main class="shell">
 <header class="top"><div class="brand"><span class="logo" aria-hidden="true">✹</span><div><strong>Minesweeper</strong><small>Jede Zahl ist ein Hinweis. Jede Mine zählt.</small></div></div><nav class="game-header-links" aria-label="Spielnavigation"><a class="game-highscore-link" data-game-highscores href="../highscores.html?game=minesweeper">🏆 Highscores</a><a class="back" href="../start.html" data-php-home="../index.php">← Alle Spiele</a></nav></header>
@@ -224,3 +233,4 @@ function init(){
 }
 init();
 </script></body></html>
+

@@ -146,7 +146,17 @@ usort($games, static function (array $a, array $b): int {
         }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
     </style>
-<script defer src="highscore/client.js"></script></head>
+<script defer src="highscore/client.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" sizes="180x180">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spielewelt">
+<script defer src="pwa/install.js"></script>
+<link rel="stylesheet" href="pwa/install.css">
+</head>
 <body>
 <main class="container">
     <div class="eyebrow">SPIELEWELT</div>
@@ -154,6 +164,14 @@ usort($games, static function (array $a, array $b): int {
     <p class="intro">Wähle ein Spiel aus und leg direkt los. Für eine kurze Denkpause, eine knifflige Herausforderung oder einfach eine Runde zwischendurch.</p>
 
     <div data-player-profile></div>
+    <section class="pwa-install" data-app-install aria-label="Spielewelt installieren">
+        <img src="icons/icon-192.png" width="53" height="53" alt="">
+        <div class="pwa-install-copy"><strong>Deine Spielewelt als App</strong><p>Direkt vom Home-Bildschirm oder Desktop starten.</p></div>
+        <button type="button" data-install-button hidden>App installieren</button>
+        <details data-install-help><summary>Installation über das Browsermenü</summary><p data-install-instructions>Wähle im Browsermenü „App installieren“ oder „Zum Startbildschirm hinzufügen“. Auf dem iPhone oder iPad öffne die Seite in Safari und wähle „Teilen“ → „Zum Home-Bildschirm“.</p></details>
+        <p data-install-status role="status" aria-live="polite"></p>
+    </section>
+
     <div class="section-top">
         <h2>Unsere Spiele</h2>
         <span class="counter"><?= count($games) ?> <?= count($games) === 1 ? 'Spiel' : 'Spiele' ?></span>
@@ -188,4 +206,5 @@ usort($games, static function (array $a, array $b): int {
 </main>
 </body>
 </html>
+
 

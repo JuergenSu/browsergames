@@ -19,6 +19,15 @@
   @media(max-width:760px){.page{padding:15px 12px 30px}.layout{grid-template-columns:1fr;gap:14px}.play,.aside{padding:17px}.brand-icon{width:49px;height:49px;border-radius:15px}.brand h1{font-size:21px}.brand p{font-size:10px}.home{font-size:11px;padding:9px 11px}.board{gap:2px;padding:5px;border-radius:13px}.tile{border-radius:4px}.stats{margin:13px 0}.stat{padding:8px}.stat b{font-size:18px}}
   @media(max-width:385px){.brand p{max-width:170px}.head h2{font-size:17px}.head select{max-width:115px}.tile{font-size:14px}.tile.kakuro-clue{font-size:9px}}
   </style>
+
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" sizes="180x180">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spielewelt">
+<script defer src="../pwa/install.js"></script>
 </head>
 <body>
 <div class="page">
@@ -163,3 +172,4 @@ function init(){for(let i=1;i<=24;i++)$('level').add(new Option((i<=8?'●':i<=1
 init();
 </script>
 </body></html>
+

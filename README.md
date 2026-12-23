@@ -29,7 +29,7 @@ Alternativ kann `HIGHSCORE_DATA_DIR` als Server-Umgebungsvariable auf ein beschr
 
 Der Spielername (1–30 Zeichen) wird für ein Jahr als Cookie gespeichert und kann auf der Startseite, in den Spielen und in der Highscore-Ansicht geändert werden. Bereits gespeicherte Einträge behalten ihren bisherigen Namen.
 
-Alle 20 Spiele übermitteln nach Abschluss einer Runde ihre Zeit in Millisekunden und, soweit vorhanden, Züge oder Punkte. Ohne Namen wartet das Ergebnis auf die Eingabe. Bei Verbindungsproblemen lässt es sich mit „Erneut senden“ erneut übertragen, ohne einen doppelten Eintrag anzulegen. Wartende Ergebnisse bleiben bis zum Verlassen der Seite im Arbeitsspeicher. Nach dem Speichern des Namens erscheint nur „Hallo <Spielername>“ mit einem Stift zum Ändern; der Highscore-Link steht separat daneben.
+Alle 21 Spiele übermitteln nach Abschluss einer Runde ihre Zeit in Millisekunden und, soweit vorhanden, Züge oder Punkte. Ohne Namen wartet das Ergebnis auf die Eingabe. Bei Verbindungsproblemen lässt es sich mit „Erneut senden“ erneut übertragen, ohne einen doppelten Eintrag anzulegen. Wartende Ergebnisse bleiben bis zum Verlassen der Seite im Arbeitsspeicher. Nach dem Speichern des Namens erscheint nur „Hallo <Spielername>“ mit einem Stift zum Ändern; der Highscore-Link steht separat daneben.
 
 `highscores.html` zeigt die besten zehn Runden je Spiel und Level bzw. Schwierigkeitsgrad. Jede Runde zählt; ein Name kann mehrfach vorkommen. Bei gleicher Hauptwertung entscheidet die Zeit, danach der frühere Eintrag. Zufallsrunden sind eine eigene Kategorie und wegen unterschiedlicher Rätsel nur eingeschränkt vergleichbar.
 
@@ -166,7 +166,7 @@ node tests/tetris-integration.mjs
 
 Die gesamte Spielewelt kann auf einem Smartphone oder Laptop installiert werden. Auf `index.php` und `start.html` gibt es eine Installationsschaltfläche. Wenn Chrome oder Edge eine direkte Installation anbietet, öffnet sie den Browserdialog. Sonst zeigt die Schaltfläche die passenden Schritte für das Browsermenü an. Auf iPhone und iPad: in Safari öffnen → Teilen → Zum Home-Bildschirm → Hinzufügen. In installierten Fenstern wird der Installationsbereich ausgeblendet.
 
-Die installierte App heißt **Unsere Spielewelt**, hat ein eigenes Icon und öffnet `start.html` ohne normale Browserleiste. Die Startseite enthält alle 20 vorhandenen Spiele. `start_url`, `scope` und Icon-Pfade im Manifest sind relativ; die Installation funktioniert damit sowohl im Web-Root als auch unter `/games/` oder einem GitHub-Pages-Projektpfad. Die PHP-Startseite erkennt weiterhin neue Spielordner automatisch; die statische Startseite muss bei neuen Spielen ergänzt werden.
+Die installierte App heißt **Unsere Spielewelt**, hat ein eigenes Icon und öffnet `start.html` ohne normale Browserleiste. Die Startseite enthält alle 21 vorhandenen Spiele. `start_url`, `scope` und Icon-Pfade im Manifest sind relativ; die Installation funktioniert damit sowohl im Web-Root als auch unter `/games/` oder einem GitHub-Pages-Projektpfad. Die PHP-Startseite erkennt weiterhin neue Spielordner automatisch; die statische Startseite muss bei neuen Spielen ergänzt werden.
 
 Für die Installation ist HTTPS erforderlich (für lokale Entwicklung geht auch localhost). Ob und wie ein Installationsdialog erscheint, entscheidet der Browser. Ein abgelehnter Dialog oder eine gesperrte Installation verhindert das Spielen im Browser nicht.
 
@@ -181,3 +181,19 @@ PNG-Icons liegen in 192×192 und 512×512 Pixeln vor, zusätzlich ein maskierbar
 Der Service Worker speichert ausschließlich die Offline-Hinweisseite. Spiele, PHP-Seiten, Highscores, Spielerlisten und Multiplayer-Nachrichten werden nicht zwischengespeichert. Dies ist eine Installationsfunktion, kein vollständiger Offline-Modus; zum Öffnen der Spiele ist weiterhin eine Verbindung nötig. Vorhandener lokaler Spielfortschritt bleibt erhalten. Updates des Workers warten, bis alte App-Fenster und Tabs geschlossen sind, statt laufende Spiele neu zu laden.
 
 Prüfungen ohne Zusatzpakete: `node --test tests/pwa.test.cjs`.
+
+
+
+## Wordle – zufällige deutsche Wörter
+
+`wordle/index.html` ergänzt die Sammlung um ein eigenständiges Wortspiel: fünf Buchstaben, sechs Versuche und bei jedem Öffnen oder Start einer neuen Runde ein zufälliges Lösungswort. Es gibt kein Tagesrätsel. Das unmittelbar vorherige Lösungswort wird bei der nächsten Auswahl ausgeschlossen; beim Neuladen funktioniert dies auch über den lokalen Speicher, sofern er verfügbar ist. Aktuelle Versuche werden ausdrücklich nicht wiederhergestellt.
+
+Die deutsche Wortliste umfasst 8.068 erlaubte Eingaben und 1.031 separat ausgewählte Lösungswörter. Nur exakt fünf Buchstaben von A–Z sind zulässig; Umlaute und ß werden ausgeschlossen, nicht umgeschrieben. Eingaben dürfen auch gebeugte Formen sein. Ungültige oder unbekannte Wörter verbrauchen keinen Versuch. Bei mehrfach vorkommenden Buchstaben werden zunächst richtige Positionen vergeben und anschließend nur die tatsächlich verbleibenden Buchstaben gelb markiert.
+
+Das Spiel läuft ohne PHP oder Build auch auf GitHub Pages. Bildschirmtastatur und normale Tastatur werden unterstützt; Farben werden zusätzlich über Beschriftungen erklärt. Abgeschlossene Runden, Gewinnquote, Siegesserie und Versuchsverteilung werden lokal gespeichert. Gesperrter oder beschädigter Speicher verhindert das Spielen nicht. Gewonnene Runden werden auf PHP-Webspace mit der Versuchsanzahl und Zeit unter `wordle` / `random` an die bestehende Highscore-Funktion übergeben. Unterschiedliche Zufallswörter sind nur eingeschränkt miteinander vergleichbar.
+
+Wortquellen, CC0-Lizenz, Datenumfang und Erzeugung sind unter `wordle/words/README.md` dokumentiert. Die Eingabeliste basiert auf dem offen lizenzierten Projekt `enz/german-wordlist`; sie ist umfangreich, jedoch nicht garantiert vollständig oder fehlerfrei. `scripts/build-wordle-words.py` erzeugt die Browserdaten reproduzierbar aus den Textlisten. Die Spielanwendung benötigt weder Python noch einen externen Wörterbuchdienst.
+
+Zum Deployment den kompletten Ordner `wordle/` und die aktualisierten Dateien `start.html`, `highscore/games.json` und `highscore/leaderboard.js` kopieren. Die PHP-Startseite erkennt den neuen Spielordner automatisch. Manifest, App-Icons und Installationsfunktion sind in der neuen Spielseite bereits eingebunden.
+
+Prüfungen: `node --test tests/wordle.test.cjs tests/wordle-ui.test.cjs`.

@@ -94,6 +94,11 @@
     "metric": "points",
     "order": "desc"
   },
+  "wordle": {
+    "name": "Wordle",
+    "metric": "moves",
+    "order": "asc"
+  },
   "zip": {
     "name": "ZIP",
     "metric": "time",

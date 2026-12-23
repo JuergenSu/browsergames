@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10192c">
+<meta name="description" content="Wordle auf Deutsch: Fünf Buchstaben, sechs Versuche und bei jeder Runde ein neues Zufallswort. Ohne Umlaute und ß.">
+<title>Wordle – Spielewelt</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" sizes="180x180">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spielewelt">
+<script defer src="../pwa/install.js"></script>
+</head><body>
+<main class="shell">
+<header class="top"><div class="brand"><span class="brand-icon" aria-hidden="true">W</span><div><h1>Wordle</h1><p>Fünf Buchstaben. Ein guter Gedanke.</p></div></div><nav aria-label="Spielnavigation"><a data-game-highscores href="../highscores.html?game=wordle">🏆 Highscores</a><a href="../start.html" data-php-home="../index.php">← Alle Spiele</a></nav></header>
+<div class="layout">
+<section class="card game" aria-label="Wordle spielen">
+<div class="heading"><div><div class="eyebrow">Deutsch · Zufallswörter</div><h2>Welches Wort suchen wir?</h2></div><span class="attempt" id="attempt">1 / 6</span></div>
+<div class="board" id="board" role="group" aria-label="Sechs Versuche mit je fünf Buchstaben"></div>
+<p class="status" id="status" role="status" aria-live="polite">Tippe fünf Buchstaben und bestätige mit Enter.</p>
+<div class="keyboard" id="keyboard" role="group" aria-label="Bildschirmtastatur"></div>
+<div class="result" id="result" hidden><strong id="result-title"></strong><p id="result-text"></p><button class="primary" type="button" id="next">Nächstes Wort →</button></div>
+<div class="bottom"><span>Jede Runde ein neues Wort</span><button type="button" id="new-round">↻ Neues Wort</button></div>
+<div data-player-profile></div>
+</section>
+<aside>
+<section class="card rules"><h2>So funktioniert’s</h2><p>Finde das gesuchte deutsche Wort mit <strong>fünf Buchstaben</strong>. Du hast <strong>sechs Versuche</strong>.</p>
+<div class="example"><span class="sample correct" aria-hidden="true">W</span><p><strong>Grün · richtige Stelle</strong><br>Dieser Buchstabe sitzt schon richtig.</p></div>
+<div class="example"><span class="sample present" aria-hidden="true">O</span><p><strong>Gelb · andere Stelle</strong><br>Der Buchstabe kommt vor, aber woanders.</p></div>
+<div class="example"><span class="sample absent" aria-hidden="true">R</span><p><strong>Grau · nicht enthalten</strong><br>Oder du hast ihn häufiger eingegeben, als er vorkommt.</p></div>
+<div class="note">Nur A–Z, ohne Umlaute und ß. Sie werden nicht in AE, OE, UE oder SS umgeschrieben. Auch gebeugte Wörter können gültige Eingaben sein.</div>
+<p class="fine" id="word-count"></p><a class="word-source" href="words.html">Wortliste, Herkunft und Lizenz</a></section>
+<section class="card statistics"><h2>Deine Statistik</h2><div class="stat-grid"><div><b id="played">0</b><span>Runden beendet</span></div><div><b id="win-rate">0 %</b><span>Gewonnen</span></div><div><b id="streak">0</b><span>Siegesserie</span></div><div><b id="best-streak">0</b><span>Beste Serie</span></div></div>
+<h3>Gelöst im Versuch</h3><div id="distribution" class="distribution" aria-label="Verteilung der gewonnenen Runden"></div><p class="fine">Die Statistik bleibt in diesem Browser. Beim Öffnen oder bei „Neues Wort“ beginnt eine neue Runde.</p></section>
+</aside></div>
+<p class="foot">Kein Tagesrätsel · Keine Wartezeit · Mit Tastatur oder Touch spielen</p>
+<noscript><p>Bitte aktiviere JavaScript, um Wordle zu spielen.</p></noscript>
+</main>
+<script src="../highscore/client.js"></script><script src="words.js"></script><script src="engine.js"></script><script src="game.js"></script>
+</body></html>

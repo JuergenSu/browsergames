@@ -94,11 +94,13 @@ const SnakeBoard = (() => {
   }
   function mix(a,b,t) { return a.map((v,i)=>v+(b[i]-v)*t); }
 
-  function snake(id,body,active,frame) {
+  function snake(id,body,active,frame,tail) {
     const [dark,mid,light]=colors[id];
     let size=1;
     // Keep every bend in place while the two ends advance along the path.
     if(frame) {
+      // Interpolate from the pulled end, then restore head-first drawing order.
+      if(frame.tail) body.reverse();
       body.unshift(frame.target);
       const n=body.length-1;
       const distance=frame.exit ? frame.t*n : frame.t;
@@ -108,6 +110,7 @@ const SnakeBoard = (() => {
       body.length=end+1;
       const front=frame.exit ? Math.min(1,distance) : frame.t;
       body[0]=mix(body[1],body[0],front);
+      if(frame.tail) body.reverse();
       if(frame.exit) size=Math.max(0,1-distance);
     }
     const path=new Path2D();
@@ -130,7 +133,16 @@ const SnakeBoard = (() => {
       dot(a,b-5,8,light+'77');
     }
     const [[x,y],[u,v]]=body;
-    head(id,body[0],Math.atan2(y-v,x-u),active,size);
+    if(!frame?.exit) {
+      const [tx,ty]=body.at(-1);
+      const selected=active && tail;
+      c.beginPath();
+      c.arc(tx,ty,selected ? 39 : 15,0,Math.PI*2);
+      c.strokeStyle=selected ? '#fff' : '#fff9';
+      c.lineWidth=selected ? 6 : 5;
+      c.stroke();
+    }
+    head(id,body[0],Math.atan2(y-v,x-u),active && !tail,size);
   }
 
   class Board {
@@ -153,7 +165,7 @@ const SnakeBoard = (() => {
       this.ctx=canvas.getContext('2d');
       this.ctx.scale(2,2);
     }
-    draw(game,active,tip=null,frame=null) {
+    draw(game,active,tip=null,frame=null,tail=false) {
       c=this.ctx;
       c.drawImage(this.base,0,0,this.canvas.width/2,this.canvas.height/2);
       const snakes=game.snakes;
@@ -161,12 +173,12 @@ const SnakeBoard = (() => {
         if(snakes[i].length || (frame?.id===i && frame.exit)) hole(i,this.point(p),active===i);
       });
       snakes.forEach((body,i)=>{
-        if(frame?.id===i) snake(i,frame.body.map(this.point),active===i,frame);
-        else if(body.length) snake(i,body.map(this.point),active===i);
+        if(frame?.id===i) snake(i,frame.body.map(this.point),active===i,frame,tail);
+        else if(body.length) snake(i,body.map(this.point),active===i,null,tail);
       });
       if(tip) {
         const [x,y]=this.point(tip.target);
-        const [u,v]=this.point(snakes[tip.id][0]);
+        const [u,v]=this.point(snakes[tip.id].at(tip.tail ? -1 : 0));
         c.save(); c.translate((x+u)/2,(y+v)/2); c.rotate(Math.atan2(y-v,x-u));
         c.shadowBlur=5;c.shadowColor='#080c22';c.fillStyle='white';
         c.fill(new Path2D('M-12 -6H4V-17L23 0 4 17V6H-12Z')); c.restore();

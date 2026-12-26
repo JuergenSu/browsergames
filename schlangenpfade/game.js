@@ -4,7 +4,7 @@
   const canvas = document.querySelector('canvas');
   const storage = 'spielewelt-schlangenpfade-v1';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let index, game, board, active, tip, drag, animation, started, best = {};
+  let index, game, board, active, tail, tip, drag, animation, started, best = {};
   try {
     const saved = JSON.parse(localStorage.getItem(storage));
     snakeLevels.forEach((_, i) => {
@@ -24,6 +24,15 @@
     return button;
   });
 
+  const hardStart = 25;
+  function showGroup(hard) {
+    $('original').setAttribute('aria-pressed', String(!hard));
+    $('hard').setAttribute('aria-pressed', String(hard));
+    levelButtons.forEach((button, i) => { button.hidden = (i >= hardStart) !== hard; });
+  }
+  $('original').addEventListener('click', () => showGroup(false));
+  $('hard').addEventListener('click', () => showGroup(true));
+
   function progress() {
     const count = Object.keys(best).length;
     $('progress').textContent = count + ' / ' + snakeLevels.length + ' gelöst';
@@ -38,7 +47,7 @@
   }
 
   function draw(frame) {
-    board.draw(game, active, tip, frame);
+    board.draw(game, active, tip, frame, tail);
   }
 
   function redraw() {
@@ -46,7 +55,7 @@
     draw();
   }
 
-  function animate(id, body, target) {
+  function animate(id, body, target, tail) {
     cancelAnimationFrame(animation);
     const exit = !game.snakes[id].length;
     const duration = exit ? 320 : 85;
@@ -58,7 +67,7 @@
         if (game.won) $('win').hidden = false;
         return;
       }
-      draw({ id, body, target:board.point(target), t, exit });
+      draw({ id, body, tail, target:board.point(target), t, exit });
       animation = requestAnimationFrame(tick);
     }
     tick(begin);
@@ -85,11 +94,13 @@
     board = new SnakeBoard.Board(canvas, game.level);
     started = tip = drag = null;
     active = -1;
+    tail = false;
+    showGroup(i >= hardStart);
     $('win').hidden = true;
-    $('level').textContent = 'Level ' + (index + 1) + ' / ' + snakeLevels.length;
+    $('level').textContent = 'Level ' + (index + 1) + ' / ' + snakeLevels.length + (i >= hardStart ? ' · Schwer' : '');
     $('name').textContent = game.level.name;
     progress();
-    update('Zieh die Schlangen am Kopf zum passenden Loch.');
+    update('Zieh am Kopf vorwärts oder am Schwanz rückwärts.');
     redraw();
   }
 
@@ -99,7 +110,7 @@
     try { localStorage.setItem(storage, JSON.stringify(best)); } catch {}
     progress();
     const complete = Object.keys(best).length === snakeLevels.length;
-    $('success').textContent = complete ? 'Alle 25 gelöst!' : 'Alle im Ziel!';
+    $('success').textContent = complete ? 'Alle ' + snakeLevels.length + ' gelöst!' : 'Alle im Ziel!';
     $('result').textContent = game.moves + ' Züge · ' + (time / 1000).toFixed(1).replace('.', ',') + ' s';
     $('next').textContent = index < snakeLevels.length - 1 ? 'Nächstes Level →' :
       complete ? 'Zurück zu Level 1' : 'Zum ersten offenen Level →';
@@ -107,17 +118,22 @@
     window.Highscore?.submit({ game:'schlangenpfade', level:index+1, moves:game.moves, time });
   }
 
-  function select(id) {
-    if (tip?.id !== id) tip = null;
+  function select(id, byTail = false) {
+    tail = byTail;
+    if (tip?.id !== id || tip.tail !== tail) tip = null;
     active = id;
-    update(SnakeBoard.names[id] + ' ausgewählt');
+    update(SnakeBoard.names[id] + (tail ? ' · Schwanz ausgewählt' : ' · Kopf ausgewählt'));
     redraw();
+  }
+
+  function endpoint() {
+    return game.snakes[active].at(tail ? -1 : 0);
   }
 
   function step(target) {
     const id = active;
     const body = game.snakes[id];
-    if (!game.step(id, target)) return false;
+    if (!game.step(id, target, tail)) return false;
     started ??= performance.now();
     tip = null;
     if (!game.snakes[id].length) {
@@ -125,9 +141,9 @@
       active = game.snakes.findIndex(body => body.length > 0);
       update(SnakeBoard.names[id] + ' ist im Ziel!');
     } else {
-      update('Zieh weiter oder wähle einen anderen Kopf.');
+      update(tail ? 'Du ziehst am Schwanz.' : 'Du ziehst am Kopf.');
     }
-    animate(id, body, target);
+    animate(id, body, target, tail);
     if (game.won) finish();
     return true;
   }
@@ -142,12 +158,12 @@
     if (drag || game.won || e.button !== 0 || !e.isPrimary) return;
     const pos = board.position(e);
     const p = cell(pos);
-    const id = game.snakes.findIndex(body => body[0] === p);
+    const id = game.snakes.findIndex(body => body[0] === p || body.at(-1) === p);
     if (id < 0) {
-      if (active < 0 || !step(p)) update('Starte am Kopf und folge den freien Feldern.');
+      if (active < 0 || !step(p)) update('Starte am Kopf oder am Schwanz mit dem Ring.');
       return;
     }
-    select(id);
+    select(id, game.snakes[id].at(-1) === p);
     canvas.focus({preventScroll:true});
     canvas.setPointerCapture(e.pointerId);
     drag = { id:e.pointerId, pos };
@@ -162,7 +178,7 @@
     const count = Math.ceil(Math.hypot(dx,dy) * 5);
     for (let i=1; i<=count && drag; i++) {
       const p = cell([x+dx*i/count, y+dy*i/count]);
-      if (SnakePaths.adjacent(game.level, game.snakes[active][0], p)) step(p);
+      if (SnakePaths.adjacent(game.level, endpoint(), p)) step(p);
     }
     if (drag) drag.pos = pos;
   }
@@ -181,9 +197,10 @@
 
   function undo() {
     endDrag();
+    const byTail = game.history.at(-1)?.tail;
     const id = game.undo();
     tip = null;
-    if (id !== null) select(id);
+    if (id !== null) select(id, byTail);
   }
 
   $('hint').addEventListener('click', () => {
@@ -191,9 +208,10 @@
     tip = SnakePaths.hint(game.level, game.snakes);
     if (tip) {
       active = tip.id;
-      const delta = tip.target - game.snakes[active][0];
+      tail = tip.tail;
+      const delta = tip.target - endpoint();
       const dir = delta === 1 ? 'rechts' : delta === -1 ? 'links' : delta > 0 ? 'unten' : 'oben';
-      update('Zieh ' + SnakeBoard.names[active] + ' ein Feld nach ' + dir + '.');
+      update(SnakeBoard.names[active] + (tail ? ' am Schwanz' : ' am Kopf') + ' ein Feld nach ' + dir + '.');
     } else {
       const previous = game.history.findLastIndex(entry => SnakePaths.hint(game.level, entry.snakes));
       const steps = game.history.length - previous;
@@ -215,6 +233,9 @@
       e.preventDefault();
       do { active = (active + 1) % game.snakes.length; } while (!game.snakes[active].length);
       select(active);
+    } else if (e.key.toLowerCase() === 's' && !e.repeat) {
+      canvas.focus({preventScroll:true});
+      select(active < 0 ? 0 : active, !tail);
     } else if (e.key.toLowerCase() === 'z') {
       undo();
     } else if (['ArrowLeft','ArrowUp','ArrowDown','ArrowRight'].includes(e.key)) {
@@ -222,7 +243,7 @@
       canvas.focus({preventScroll:true});
       if (active < 0) select(0);
       const delta = {ArrowLeft:-1, ArrowUp:-width(), ArrowDown:width(), ArrowRight:1};
-      if (!step(game.snakes[active][0] + delta[e.key])) update('Dieser Weg ist blockiert.');
+      if (!step(endpoint() + delta[e.key])) update('Dieser Weg ist blockiert.');
     }
   });
   const first = snakeLevels.findIndex((_, i) => !best[i]);

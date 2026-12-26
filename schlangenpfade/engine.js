@@ -8,32 +8,46 @@ const SnakePaths = (() => {
   }
 
   // A finished snake takes its hole with it, leaving a free square.
-  function move(level, snakes, id, target) {
+  function move(level, snakes, id, target, tail = false) {
     const snake = snakes[id];
-    if (!snake?.length || !adjacent(level, snake[0], target)) return null;
+    if (!snake?.length || !adjacent(level, snake.at(tail ? -1 : 0), target)) return null;
     if (snakes.some(body => body.includes(target))) return null;
     const goal = level.goals.indexOf(target);
-    if (goal !== -1 && goal !== id && snakes[goal].length) return null;
+    if (goal !== -1 && snakes[goal].length && (tail || goal !== id)) return null;
     const next = snakes.slice();
-    next[id] = goal === id ? [] : [target, ...snake.slice(0, -1)];
+    if (tail) next[id] = [...snake.slice(1), target];
+    else next[id] = goal === id ? [] : [target, ...snake.slice(0, -1)];
     return next;
   }
 
-  // Only recommend a step if the remainder of the route still solves the board.
-  // Snakes already at home can be skipped, regardless of their arrival order.
-  function hint(level, snakes) {
-    let state = level.snakes, exact = null, partial = null;
-    for (const [id, path] of level.route) {
+  // Keep the last visit to each position, including the end to pull.
+  const walkthroughs = new WeakMap();
+  function walkthrough(level) {
+    const steps = [];
+    let state = level.snakes;
+    for (const [id, path, tail = false] of level.route) {
       for (const target of path) {
-        if (snakes[id].length && snakes.every((body, i) =>
-          !body.length || body.join() === state[i].join())) {
-          partial = { id, target };
-          if (snakes.every((body, i) => body.length === state[i].length)) exact = partial;
-        }
-        state = move(level, state, id, target);
+        steps.push({ position:state.map(body => body.join()), tip:{ id, target, tail } });
+        state = move(level, state, id, target, tail);
       }
     }
-    return exact || partial;
+    steps.reverse();
+    walkthroughs.set(level, steps);
+    return steps;
+  }
+
+  function hint(level, snakes) {
+    const steps = walkthroughs.get(level) || walkthrough(level);
+    const current = snakes.map(body => body.join());
+    let partial = null;
+    for (const { position, tip } of steps) {
+      // Snakes already at home can be skipped, regardless of their arrival order.
+      if (current[tip.id] && current.every((body, i) => !body || body === position[i])) {
+        partial ??= tip;
+        if (current.every((body, i) => body === position[i])) return tip;
+      }
+    }
+    return partial;
   }
 
   class Game {
@@ -44,10 +58,10 @@ const SnakePaths = (() => {
       this.moves = 0;
     }
     get won() { return this.snakes.every(body => !body.length); }
-    step(id, target) {
-      const next = move(this.level, this.snakes, id, target);
+    step(id, target, tail = false) {
+      const next = move(this.level, this.snakes, id, target, tail);
       if (!next) return false;
-      this.history.push({ snakes: this.snakes, id });
+      this.history.push({ snakes: this.snakes, id, tail });
       this.snakes = next;
       this.moves++;
       return true;

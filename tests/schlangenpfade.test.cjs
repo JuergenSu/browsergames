@@ -3,9 +3,9 @@ const assert = require('node:assert/strict');
 const levels = require('../schlangenpfade/levels.js');
 const { Game, move, adjacent, hint } = require('../schlangenpfade/engine.js');
 
-test('25 distinct mazes and names', () => {
-  assert.equal(levels.length, 25);
-  for (const field of ['map','name']) assert.equal(new Set(levels.map(l => String(l[field]))).size, 25);
+test('50 distinct mazes and names', () => {
+  assert.equal(levels.length, 50);
+  for (const field of ['map','name']) assert.equal(new Set(levels.map(l => String(l[field]))).size, 50);
 });
 
 for (const [index, level] of levels.entries()) {
@@ -23,17 +23,18 @@ for (const [index, level] of levels.entries()) {
       body.slice(1).forEach((p,i) => assert.ok(adjacent(level, body[i], p)));
     }
     const game = new Game(level);
-    for (const [id,path] of level.route) {
+    for (const [id,path,tail=false] of level.route) {
       for (const target of path) {
         const before = game.snakes;
-        assert.deepEqual(hint(level, before), {id, target});
-        assert.ok(game.step(id, target));
+        assert.deepEqual(hint(level, before), {id, target, tail});
+        assert.ok(game.step(id, target, tail));
         const body = game.snakes[id];
-        assert.deepEqual(body, target === goals[id] ? [] : [target, ...before[id].slice(0,-1)]);
+        if (tail) assert.deepEqual(body, [...before[id].slice(1), target]);
+        else assert.deepEqual(body, target === goals[id] ? [] : [target, ...before[id].slice(0,-1)]);
         assert.equal(game.undo(), game.won ? null : id);
         if (!game.won) {
           assert.deepEqual(game.snakes, before);
-          assert.ok(game.step(id, target));
+          assert.ok(game.step(id, target, tail));
         }
       }
     }
@@ -58,4 +59,44 @@ test('walls, board edges, own and foreign bodies and wrong holes block movement'
   assert.equal(game.moves,4);
   assert.equal(game.undo(),1);
   assert.deepEqual(game.snakes[1],[7,6,10]);
+});
+
+test('tail follows corners backwards, keeps head identity and cannot enter any live hole', () => {
+  const level = { map:['....','....','..#.'], snakes:[[0,1,5],[2,3,7]], goals:[9,4] };
+  const game = new Game(level);
+  for (const target of [0,1,2,4,9,10]) assert.equal(game.step(0,target,true),false);
+  assert.ok(game.step(0,6,true));
+  assert.deepEqual(game.snakes[0],[1,5,6]);
+  for (const target of [2,5,7,10]) assert.equal(game.step(0,target,true),false);
+  assert.equal(game.history.at(-1).tail,true);
+  assert.equal(game.undo(),0);
+  assert.deepEqual(game.snakes,level.snakes);
+  assert.equal(game.moves,2);
+  assert.ok(game.step(0,6,true));
+  assert.ok(game.step(0,0));
+  assert.deepEqual(game.snakes,level.snakes);
+});
+
+test('each hard level needs a tail move, even if a different solution is tried', () => {
+  for (const level of levels.slice(25)) {
+    assert.equal(level.snakes.length,5);
+    const w = level.map[0].length;
+    const queue = [level.snakes];
+    const seen = new Set([level.snakes.join('/')]);
+    for (const snakes of queue) {
+      for (const [id,body] of snakes.entries()) {
+        if (!body.length) continue;
+        for (const delta of [-w, -1, 1, w]) {
+          const next = move(level, snakes, id, body[0] + delta);
+          if (!next) continue;
+          assert.ok(next.some(s => s.length),level.name);
+          const key = next.join('/');
+          if (!seen.has(key)) {
+            seen.add(key);
+            queue.push(next);
+          }
+        }
+      }
+    }
+  }
 });

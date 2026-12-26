@@ -31,6 +31,22 @@ async function run() {
     const touch = (type, point) => cdp.send('Input.dispatchTouchEvent', {type,touchPoints:point?[point]:[]});
     const {x,y,width} = await board.boundingBox();
     const pos = n => ({x:x+(74+n%7*100)*width/748,y:y+(74+Math.floor(n/7)*100)*width/748});
+    // Pull purple by the tail around a corner, then switch to the head.
+    await touch('touchStart',pos(2));
+    await touch('touchMove',pos(3));
+    await touch('touchMove',pos(10));
+    await touch('touchEnd');
+    assert.equal(await moves(),'2');
+    assert.match(await page.textContent('#status'),/Schwanz/);
+    await page.click('#undo');
+    assert.match(await page.textContent('#status'),/Schwanz/);
+    await page.keyboard.press('s');
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await moves(),'4');
+    await page.keyboard.press('s');
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await moves(),'5');
+    await page.click('#reset');
     await touch('touchStart',pos(45));
     await touch('touchMove',pos(48));
     await touch('touchEnd');
@@ -60,8 +76,22 @@ async function run() {
     assert.equal(submissions[0].game,'schlangenpfade');
     await page.click('#next');
     await page.reload();
-    assert.equal(await page.textContent('#level'),'Level 2 / 25');
-    assert.equal(await page.textContent('#progress'),'1 / 25 gelöst');
+    assert.equal(await page.textContent('#level'),'Level 2 / 50');
+    assert.equal(await page.textContent('#progress'),'1 / 50 gelöst');
+    await page.click('#hard');
+    assert.equal(await page.locator('#levels button:visible').count(),25);
+    await page.locator('#levels button').nth(25).click();
+    await page.click('#hint');
+    assert.match(await page.textContent('#status'),/Schwanz/);
+    const hard = await board.boundingBox();
+    const at = n => ({x:hard.x+(74+n%9*100)*hard.width/948,y:hard.y+(74+Math.floor(n/9)*100)*hard.width/948});
+    await touch('touchStart',at(60));
+    await touch('touchMove',at(51));
+    await touch('touchMove',at(52));
+    await touch('touchEnd');
+    assert.equal(await moves(),'2');
+    await page.click('#hint');
+    assert.match(await page.textContent('#status'),/Kopf/);
     await page.setViewportSize({width:320,height:640});
     for (let i=0; i<levels.length; i++) {
       await page.locator('#levels button').nth(i).evaluate(b=>b.click());
@@ -69,9 +99,16 @@ async function run() {
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     }
     await page.setViewportSize({width:1240,height:850});
+    await page.click('#original');
     await page.locator('#levels button').first().click();
     const box = await board.boundingBox();
     const center = n => [box.x+(74+n%7*100)*box.width/748,box.y+(74+Math.floor(n/7)*100)*box.width/748];
+    await page.mouse.move(...center(2));
+    await page.mouse.down();
+    await page.mouse.move(...center(5));
+    await page.mouse.up();
+    assert.equal(await moves(),'3');
+    await page.click('#reset');
     await page.mouse.move(...center(16));
     await page.mouse.down();
     for (const n of [17,3,6]) await page.mouse.move(...center(n));
@@ -80,7 +117,7 @@ async function run() {
     assert.equal(await moves(),'6');
     await page.goto('https://games.github.io/schlangenpfade/index.html');
     assert.equal(await page.locator('[data-game-highscores]').count(),0);
-    assert.equal(await page.locator('#levels button').count(),25);
+    assert.equal(await page.locator('#levels button').count(),50);
     await page.emulateMedia({reducedMotion:'reduce'});
     // Replay the complete campaign via actual board taps and the next-level button.
     await page.evaluate(() => {
@@ -102,10 +139,19 @@ async function run() {
           }
         }
         if (document.querySelector('#win').hidden) throw Error('Level ' + (i+1));
-        if (i<24) document.querySelector('#next').click();
+        if (i<snakeLevels.length-1) document.querySelector('#next').click();
       }
     });
-    assert.equal(await page.textContent('#progress'),'25 / 25 gelöst');
+    assert.equal(await page.textContent('#progress'),'50 / 50 gelöst');
+    assert.equal(await page.textContent('#success'),'Alle 50 gelöst!');
+    await page.evaluate(() => {
+      const best = Object.fromEntries(Array.from({length:25},(_, i)=>[i,100]));
+      localStorage.setItem('spielewelt-schlangenpfade-v1',JSON.stringify(best));
+    });
+    await page.reload();
+    assert.equal(await page.textContent('#name'),levels[25].name);
+    assert.equal(await page.textContent('#progress'),'25 / 50 gelöst');
+    assert.equal(await page.getAttribute('#hard','aria-pressed'),'true');
     assert.deepEqual(errors,[]);
     console.log('Touch, mouse, keyboard, all level layouts, highscore, progress and static mode OK');
   } finally { await browser.close(); }

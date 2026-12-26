@@ -200,10 +200,12 @@ Prüfungen: `node --test tests/wordle.test.cjs tests/wordle-ui.test.cjs`.
 
 ## Schlangenpfade
 
-In `schlangenpfade/index.html` führen 25 verschiedene Labyrinthe von kurzen Einführungswegen bis zu Engpässen mit fünf Schlangen. Ziehe einen Kopf mit Maus, Stift oder Finger über freie Nachbarfelder. Alternativ wählst du den Kopf aus und tippst ein Nachbarfeld an. Mit der Leertaste wechselst du die Schlange, mit den Pfeiltasten bewegst du sie. Jeder Schritt und jedes Zurückgehen mit „Zurück“ oder Z zählt als Zug. Ein Neustart setzt die Wertung zurück.
+In `schlangenpfade/index.html` gibt es 50 Labyrinthe. In der Levelauswahl wechselst du zwischen den bisherigen Leveln 1–25 und den schweren Leveln 26–50. In jedem schweren Level musst du mit fünf Schlangen rangieren und mindestens eine davon rückwärts ziehen.
 
-Der Körper folgt dem Kopf. Mauern, alle Körper und fremde Löcher sind gesperrt. Sobald eine Schlange ihr Ziel erreicht, werden ihr Körper und das Loch aus dem Weg geräumt. Die Tippfunktion folgt einem geprüften Lösungsweg. Bei einer Abweichung gibt sie an, wie viele Schritte zum letzten passenden Stand zurückführen. Andere Lösungen sind möglich.
+Ziehe mit Maus, Stift oder Finger am Kopf vorwärts oder am Schwanz mit dem weißen Ring rückwärts. Alternativ wählst du ein Ende aus und tippst ein freies Nachbarfeld an. Die Leertaste wechselt die Schlange, S wechselt zwischen Kopf und Schwanz. Bewege das gewählte Ende mit den Pfeiltasten. Jeder Schritt und jedes Zurückgehen mit „Zurück“ oder Z zählt als Zug. Ein Neustart setzt die Wertung zurück.
+
+Der Körper folgt dem gezogenen Ende. Mauern und besetzte Felder sind gesperrt. Nur der Kopf darf in das Loch der eigenen Farbe. Sobald eine Schlange ihr Ziel erreicht, werden ihr Körper und das Loch aus dem Weg geräumt. Die Tippfunktion folgt einem geprüften Lösungsweg. Bei einer Abweichung gibt sie an, wie viele Schritte zum letzten passenden Stand zurückführen. Andere Lösungen sind möglich.
 
 Gelöste Level und die jeweils niedrigste Zugzahl bleiben lokal gespeichert. Beim Öffnen startet das erste ungelöste Level. Auf PHP-Webspace wertet die gemeinsame Rangliste die Züge je Level und bei Gleichstand die Zeit ab dem ersten Zug. Die statische Version läuft auch ohne PHP. Zur Installation den Ordner `schlangenpfade/`, `start.html`, `highscore/games.json` und `highscore/leaderboard.js` aktualisieren.
 
-`node --test tests/schlangenpfade.test.cjs` prüft alle Level und spielt sämtliche Tipps bis zum Ziel durch. Für den zusätzlichen Browsertest mit Playwright und Chromium dient `node tests/schlangenpfade-browser.cjs`. Bei Bedarf den Browserpfad über `CHROMIUM` setzen.
+`node --test tests/schlangenpfade.test.cjs` prüft alle Level, spielt sämtliche Tipps bis zum Ziel durch und prüft für Level 26–50, dass reine Kopfzüge nicht ausreichen. Für den zusätzlichen Browsertest mit Playwright und Chromium dient `node tests/schlangenpfade-browser.cjs`. Bei Bedarf den Browserpfad über `CHROMIUM` setzen.

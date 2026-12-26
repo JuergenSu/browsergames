@@ -13,7 +13,7 @@
       const data = await response.json(); if (request !== generation) return;
       if (reset) {
         const values = [...new Set([...Array.from({length:selected === 'hitori' ? 124 : 24},(_,i)=>String(i+1)), 'random', ...data.levels])];
-        if (selected === 'schlangenpfade') values.splice(0,values.length,...Array.from({length:25},(_,i)=>String(i+1)));
+        if (selected === 'schlangenpfade') values.splice(0,values.length,...Array.from({length:50},(_,i)=>String(i+1)));
         if (['patches','queens','zip'].includes(selected)) values.splice(0,values.length,...new Set(['easy','medium','hard',...data.levels]));
         if (['tetris-puzzle','tetris-multiplayer','wordle'].includes(selected)) values.splice(0,values.length,'random');
         level.replaceChildren(...values.map(value => new Option(['tetris-puzzle','tetris-multiplayer','wordle'].includes(selected) ? 'Endlosmodus' : label(value),value)));

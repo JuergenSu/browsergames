@@ -59,6 +59,11 @@
     "metric": "time",
     "order": "asc"
   },
+  "schlangenpfade": {
+    "name": "Schlangenpfade",
+    "metric": "moves",
+    "order": "asc"
+  },
   "skyscrapers": {
     "name": "Skyscrapers",
     "metric": "time",

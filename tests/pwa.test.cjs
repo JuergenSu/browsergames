@@ -24,7 +24,7 @@ test('PNG icons have the declared dimensions and opaque backgrounds',()=>{
 });
 test('Every game and both home pages link to the shared manifest and app icons',()=>{
  const games=fs.readdirSync(root,{withFileTypes:true}).filter(d=>d.isDirectory()&&fs.existsSync(path.join(root,d.name,'index.html'))).map(d=>d.name+'/index.html');
- assert.equal(games.length,21);
+ assert.equal(games.length,22);
  for(const page of ['start.html','index.php','highscores.html',...games]){
   const html=fs.readFileSync(path.join(root,page),'utf8'),base=new URL(page,'https://example.test/games/');
   for(const [rel,target] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png']]){
@@ -33,7 +33,7 @@ test('Every game and both home pages link to the shared manifest and app icons',
   const script=html.match(/<script defer src="([^"]*pwa\/install.js)"/);assert.ok(script,page);assert.equal(new URL(script[1],base).pathname,'/games/pwa/install.js');
  }
  const start=fs.readFileSync(path.join(root,'start.html'),'utf8');const cards=[...start.matchAll(/class="game-card" href="([^"]+)"/g)].map(m=>m[1]);
- assert.deepEqual(cards.sort(),games.sort());assert.match(start,/21 Spiele/);
+ assert.deepEqual(cards.sort(),games.sort());assert.match(start,/22 Spiele/);
 });
 function install({ios=false,ipad=false,standalone=false,legacyStandalone=false,secure=true,mount=true,rejectWorker=false}={}){
  const events={},clicks={},calls=[],media={matches:standalone,addEventListener:(name,fn)=>{media.change=fn;}};

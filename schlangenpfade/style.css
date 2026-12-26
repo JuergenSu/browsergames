@@ -1,0 +1,84 @@
+* {box-sizing:border-box}
+[hidden],.icons {display:none!important}
+:root {color-scheme:dark;--text:#f7f8ff;--muted:#b3bde0;--mint:#6cf0d4;--line:#ffffff18}
+body {
+ margin:0;min-height:100vh;color:var(--text);font:16px/1.45 ui-rounded,"Trebuchet MS",system-ui,sans-serif;
+ background:radial-gradient(ellipse at 18% 28%,#303f806e,transparent 58%),radial-gradient(ellipse at 94% 80%,#4728624a,transparent 51%),#12172f;
+}
+main {max-width:984px;width:94%;margin:auto;padding-bottom:32px}
+header,.brand,header nav,a,button,.top,.stats,.tools {display:flex;align-items:center}
+header,.top {justify-content:space-between}
+header {padding:24px 0;margin-bottom:24px;border-bottom:1px solid var(--line);gap:10px}
+.brand {font-size:clamp(20px,3vw,27px);font-weight:850;letter-spacing:-.05em;gap:12px}
+.brand svg {width:46px}
+header nav {gap:24px}
+a,button {font:inherit;font-weight:700;font-size:15px;justify-content:center;gap:8px;cursor:pointer;touch-action:manipulation}
+a {color:var(--muted);text-decoration:none;padding:10px 0}
+a:hover {color:white}
+a svg,button svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.layout {display:grid;grid-template-columns:minmax(0,1.8fr) minmax(295px,1fr);gap:clamp(24px,4vw,48px)}
+.play {min-width:0;width:100%;max-width:max(490px,calc(100svh - 340px));margin:0 auto}
+.top {gap:10px}
+small {display:block;font-size:12px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--mint)}
+h1,h2 {line-height:1.15;letter-spacing:-.035em;margin:0;font-weight:800}
+h1 {font-size:clamp(22px,3vw,30px);margin-top:4px}
+h2 {font-size:21px}
+.stats {font-variant-numeric:tabular-nums;text-align:center}
+.stats div {min-width:75px}
+.stats div+div {border-left:1px solid var(--line)}
+.stats b {font-size:22px}
+.stats small {color:var(--muted);font-size:11px}
+.stage {position:relative;margin:20px 0 0;border-radius:5%;background:#293968;box-shadow:0 6px 0 #23305b,0 16px 25px #07092155}
+canvas {display:block;width:100%;border-radius:5%;touch-action:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
+canvas:active {cursor:grabbing}
+:focus-visible {outline:3px solid #fcdf88;outline-offset:3px}
+#status {margin:19px 0 11px;text-align:center;font-size:14px;color:#d0d9fc;min-height:1.5em}
+.tools {gap:10px}
+button {border:1px solid #ffffff1c;background:#303c67;color:var(--text);border-radius:14px;min-height:46px;flex:1;box-shadow:0 3px #111735}
+button:disabled {opacity:.55;cursor:default}
+button:enabled:hover {filter:brightness(1.16)}
+button:enabled:active {transform:translateY(2px);box-shadow:none}
+#hint {color:#ffe49e;background:#433c54}
+.panel {background:#232b4bde;border:1px solid var(--line);border-radius:24px;padding:22px;margin-bottom:18px}
+#progress {font-size:14px;color:var(--mint);font-weight:700}
+progress {display:block;appearance:none;width:100%;height:6px;border:0;border-radius:8px;background:#141b37;overflow:hidden;margin:15px 0 22px}
+progress::-webkit-progress-bar {background:#141b37}
+progress::-webkit-progress-value {background:var(--mint)}
+progress::-moz-progress-bar {background:var(--mint)}
+#levels {display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+#levels button {min-height:42px;border-radius:12px;background:#323d64;position:relative}
+#levels .done {background:#1b5058;color:#8effe4}
+#levels .done::after {content:"✓";position:absolute;top:0;right:4px;font-size:10px}
+#levels [aria-current] {background:var(--mint);color:#112c3d;box-shadow:0 3px #29998f}
+.guide p {font-size:15px;color:var(--muted);margin:12px 0 0}
+strong {color:var(--text)}
+.keys {border-top:1px solid var(--line);padding-top:10px;line-height:2.1}
+kbd {display:inline-block;width:88px;margin-right:6px;text-align:center;border-radius:6px;color:#dce1ff;font:600 13px/1.75 system-ui;background:#353f61}
+#win {position:absolute;inset:0;display:grid;place-items:center;background:#10142d99;border-radius:5%}
+#win div {background:#202a50;border:1px solid var(--line);padding:24px;text-align:center;border-radius:20px}
+#win h2 {margin:10px 0 20px;font-size:26px}
+#next {background:var(--mint);color:#112c3d;width:100%;padding:0 18px}
+@media (pointer:coarse) {.keys{display:none}}
+@media (max-width:740px) {
+ main {max-width:550px}
+ .layout {display:block}
+ aside {margin-top:24px}
+ header {padding:12px 0;margin-bottom:16px;flex-wrap:wrap}
+ header nav {gap:14px}
+ .brand {gap:7px}
+ .brand svg {width:34px}
+ a {font-size:13px;gap:5px}
+ a svg {width:16px;height:16px}
+ .stage {margin-top:14px}
+ .stats div {min-width:60px}
+ .stats b {font-size:18px}
+ .stats small,small {font-size:10px}
+ .tools {gap:7px}
+ .tools button {gap:5px;font-size:14px}
+ #status {font-size:13px}
+}
+@media (max-width:480px) {
+ header:has([data-game-highscores]) nav {width:100%;justify-content:space-between}
+ header:has([data-game-highscores]) {gap:1px;padding-bottom:3px}
+ .panel {padding:18px}
+}

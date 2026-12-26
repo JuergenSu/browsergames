@@ -29,7 +29,7 @@ Alternativ kann `HIGHSCORE_DATA_DIR` als Server-Umgebungsvariable auf ein beschr
 
 Der Spielername (1–30 Zeichen) wird für ein Jahr als Cookie gespeichert und kann auf der Startseite, in den Spielen und in der Highscore-Ansicht geändert werden. Bereits gespeicherte Einträge behalten ihren bisherigen Namen.
 
-Alle 21 Spiele übermitteln nach Abschluss einer Runde ihre Zeit in Millisekunden und, soweit vorhanden, Züge oder Punkte. Ohne Namen wartet das Ergebnis auf die Eingabe. Bei Verbindungsproblemen lässt es sich mit „Erneut senden“ erneut übertragen, ohne einen doppelten Eintrag anzulegen. Wartende Ergebnisse bleiben bis zum Verlassen der Seite im Arbeitsspeicher. Nach dem Speichern des Namens erscheint nur „Hallo <Spielername>“ mit einem Stift zum Ändern; der Highscore-Link steht separat daneben.
+Alle 22 Spiele übermitteln nach Abschluss einer Runde ihre Zeit in Millisekunden und, soweit vorhanden, Züge oder Punkte. Ohne Namen wartet das Ergebnis auf die Eingabe. Bei Verbindungsproblemen lässt es sich mit „Erneut senden“ erneut übertragen, ohne einen doppelten Eintrag anzulegen. Wartende Ergebnisse bleiben bis zum Verlassen der Seite im Arbeitsspeicher. Nach dem Speichern des Namens erscheint nur „Hallo <Spielername>“ mit einem Stift zum Ändern; der Highscore-Link steht separat daneben.
 
 `highscores.html` zeigt die besten zehn Runden je Spiel und Level bzw. Schwierigkeitsgrad. Jede Runde zählt; ein Name kann mehrfach vorkommen. Bei gleicher Hauptwertung entscheidet die Zeit, danach der frühere Eintrag. Zufallsrunden sind eine eigene Kategorie und wegen unterschiedlicher Rätsel nur eingeschränkt vergleichbar.
 
@@ -166,7 +166,7 @@ node tests/tetris-integration.mjs
 
 Die gesamte Spielewelt kann auf einem Smartphone oder Laptop installiert werden. Auf `index.php` und `start.html` gibt es eine Installationsschaltfläche. Wenn Chrome oder Edge eine direkte Installation anbietet, öffnet sie den Browserdialog. Sonst zeigt die Schaltfläche die passenden Schritte für das Browsermenü an. Auf iPhone und iPad: in Safari öffnen → Teilen → Zum Home-Bildschirm → Hinzufügen. In installierten Fenstern wird der Installationsbereich ausgeblendet.
 
-Die installierte App heißt **Unsere Spielewelt**, hat ein eigenes Icon und öffnet `start.html` ohne normale Browserleiste. Die Startseite enthält alle 21 vorhandenen Spiele. `start_url`, `scope` und Icon-Pfade im Manifest sind relativ; die Installation funktioniert damit sowohl im Web-Root als auch unter `/games/` oder einem GitHub-Pages-Projektpfad. Die PHP-Startseite erkennt weiterhin neue Spielordner automatisch; die statische Startseite muss bei neuen Spielen ergänzt werden.
+Die installierte App heißt **Unsere Spielewelt**, hat ein eigenes Icon und öffnet `start.html` ohne normale Browserleiste. Die Startseite enthält alle 22 vorhandenen Spiele. `start_url`, `scope` und Icon-Pfade im Manifest sind relativ; die Installation funktioniert damit sowohl im Web-Root als auch unter `/games/` oder einem GitHub-Pages-Projektpfad. Die PHP-Startseite erkennt weiterhin neue Spielordner automatisch; die statische Startseite muss bei neuen Spielen ergänzt werden.
 
 Für die Installation ist HTTPS erforderlich (für lokale Entwicklung geht auch localhost). Ob und wie ein Installationsdialog erscheint, entscheidet der Browser. Ein abgelehnter Dialog oder eine gesperrte Installation verhindert das Spielen im Browser nicht.
 
@@ -197,3 +197,13 @@ Wortquellen, CC0-Lizenz, Datenumfang und Erzeugung sind unter `wordle/words/READ
 Zum Deployment den kompletten Ordner `wordle/` und die aktualisierten Dateien `start.html`, `highscore/games.json` und `highscore/leaderboard.js` kopieren. Die PHP-Startseite erkennt den neuen Spielordner automatisch. Manifest, App-Icons und Installationsfunktion sind in der neuen Spielseite bereits eingebunden.
 
 Prüfungen: `node --test tests/wordle.test.cjs tests/wordle-ui.test.cjs`.
+
+## Schlangenpfade
+
+In `schlangenpfade/index.html` führen 25 verschiedene Labyrinthe von kurzen Einführungswegen bis zu Engpässen mit fünf Schlangen. Ziehe einen Kopf mit Maus, Stift oder Finger über freie Nachbarfelder. Alternativ wählst du den Kopf aus und tippst ein Nachbarfeld an. Mit der Leertaste wechselst du die Schlange, mit den Pfeiltasten bewegst du sie. Jeder Schritt und jedes Zurückgehen mit „Zurück“ oder Z zählt als Zug. Ein Neustart setzt die Wertung zurück.
+
+Der Körper folgt dem Kopf. Mauern, alle Körper und fremde Löcher sind gesperrt. Sobald eine Schlange ihr Ziel erreicht, werden ihr Körper und das Loch aus dem Weg geräumt. Die Tippfunktion folgt einem geprüften Lösungsweg. Bei einer Abweichung gibt sie an, wie viele Schritte zum letzten passenden Stand zurückführen. Andere Lösungen sind möglich.
+
+Gelöste Level und die jeweils niedrigste Zugzahl bleiben lokal gespeichert. Beim Öffnen startet das erste ungelöste Level. Auf PHP-Webspace wertet die gemeinsame Rangliste die Züge je Level und bei Gleichstand die Zeit ab dem ersten Zug. Die statische Version läuft auch ohne PHP. Zur Installation den Ordner `schlangenpfade/`, `start.html`, `highscore/games.json` und `highscore/leaderboard.js` aktualisieren.
+
+`node --test tests/schlangenpfade.test.cjs` prüft alle Level und spielt sämtliche Tipps bis zum Ziel durch. Für den zusätzlichen Browsertest mit Playwright und Chromium dient `node tests/schlangenpfade-browser.cjs`. Bei Bedarf den Browserpfad über `CHROMIUM` setzen.

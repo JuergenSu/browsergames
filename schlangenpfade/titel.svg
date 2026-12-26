@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+ <title>Schlangenpfade</title>
+ <defs>
+  <linearGradient id="bg" x2=".8" y2="1">
+   <stop stop-color="#769aed"/><stop offset="1" stop-color="#314589"/>
+  </linearGradient>
+  <g id="eyes">
+   <circle cx="7" cy="-19" r="15" fill="white"/><circle cx="7" cy="19" r="15" fill="white"/>
+   <circle cx="11" cy="-19" r="10" fill="#14132f"/><circle cx="11" cy="19" r="10" fill="#14132f"/>
+   <circle cx="14" cy="-23" r="4" fill="white"/><circle cx="14" cy="15" r="4" fill="white"/>
+   <circle cx="31" cy="4" r="2.5" fill="#2b1840"/><circle cx="31" cy="-4" r="2.5" fill="#2b1840"/>
+  </g>
+  <path id="channel" d="M66 305V100Q66 76 90 76H566M66 200H566M566 76V299Q566 324 542 324H66M260 200V324"/>
+  <path id="purple" d="M66 201V102Q66 76 92 76H359"/>
+  <path id="orange" d="M566 80V173Q566 200 539 200H333"/>
+  <path id="yellow" d="M260 202V302Q260 324 283 324H430"/>
+  <g id="bodies"><use href="#purple"/><use href="#orange"/><use href="#yellow"/></g>
+ </defs>
+ <rect width="640" height="400" fill="url(#bg)"/>
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <use href="#channel" stroke="#90b1ff" stroke-width="112" y="5"/>
+  <use href="#channel" stroke="#1b2854" stroke-width="112"/>
+  <use href="#channel" stroke="#304474" stroke-width="100" y="5"/>
+  <use href="#bodies" stroke="#141833" stroke-width="75" y="8"/>
+  <use href="#purple" stroke="#ca70ff" stroke-width="74"/>
+  <use href="#orange" stroke="#ff8c35" stroke-width="74"/>
+  <use href="#yellow" stroke="#ffda38" stroke-width="74"/>
+  <use href="#bodies" stroke="#fff" opacity=".21" stroke-width="20" stroke-dasharray="2 36" y="-10"/>
+  <use href="#bodies" stroke="#fff" opacity=".16" stroke-width="8" stroke-dasharray="4 28" y="12"/>
+ </g>
+ <circle cx="359" cy="76" r="44" fill="#ca70ff"/><use href="#eyes" x="359" y="76"/>
+ <circle cx="333" cy="200" r="44" fill="#ff8c35"/><use href="#eyes" transform="translate(333 200) rotate(180)"/>
+ <circle cx="430" cy="324" r="44" fill="#ffda38"/><use href="#eyes" x="430" y="324"/>
+ <g fill="#10132b" stroke-width="12">
+  <circle cx="467" cy="76" r="37" stroke="#ca70ff"/>
+  <circle cx="159" cy="200" r="37" stroke="#ff8c35"/>
+  <circle cx="566" cy="324" r="37" stroke="#ffda38"/>
+ </g>
+ <path d="M467 59l14 17-14 17-14-17Z" fill="#ca70ff"/>
+ <circle cx="159" cy="200" r="13" fill="#ff8c35"/>
+ <path d="M566 307l16 28h-32Z" fill="#ffda38"/>
+</svg>

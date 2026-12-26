@@ -1,0 +1,114 @@
+// Run separately with Playwright and Chromium installed.
+const {chromium} = require('playwright');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const fs = require('node:fs');
+const levels = require('../schlangenpfade/levels.js');
+const root = path.resolve(__dirname, '..');
+
+async function run() {
+  const browser = await chromium.launch({executablePath:process.env.CHROMIUM || undefined});
+  const errors = [];
+  try {
+    const page = await browser.newPage({viewport:{width:375,height:720},hasTouch:true,serviceWorkers:'block'});
+    page.on('pageerror', e => errors.push(e.message));
+    const submissions = [];
+    await page.route('**/*', route => {
+      const url = new URL(route.request().url());
+      if (url.pathname === '/highscore/api.php') {
+        submissions.push(route.request().postDataJSON());
+        return route.fulfill({json:{ok:true}});
+      }
+      const file = path.resolve(root, '.' + url.pathname);
+      return file.startsWith(root + path.sep) && fs.existsSync(file) && fs.statSync(file).isFile()
+        ? route.fulfill({path:file}) : route.fulfill({status:404});
+    });
+    await page.context().addCookies([{url:'https://games.test', name:'spielewelt_name', value:'Test'}]);
+    await page.goto('https://games.test/schlangenpfade/index.html');
+    const board = page.locator('canvas');
+    const moves = () => page.locator('#moves').textContent();
+    const cdp = await page.context().newCDPSession(page);
+    const touch = (type, point) => cdp.send('Input.dispatchTouchEvent', {type,touchPoints:point?[point]:[]});
+    const {x,y,width} = await board.boundingBox();
+    const pos = n => ({x:x+(74+n%7*100)*width/748,y:y+(74+Math.floor(n/7)*100)*width/748});
+    await touch('touchStart',pos(45));
+    await touch('touchMove',pos(48));
+    await touch('touchEnd');
+    assert.equal(await moves(),'3');
+    await page.click('#undo');
+    assert.equal(await moves(),'4');
+    assert.equal(await page.textContent('#home'),'0 / 3');
+    await page.click('#reset');
+    await touch('touchStart',pos(16));
+    await touch('touchMove',pos(2)); // through a wall
+    await touch('touchCancel');
+    assert.equal(await moves(),'0');
+    await page.click('#hint');
+    assert.match(await page.textContent('#status'),/Gelb/);
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await moves(),'1');
+    await page.click('#reset');
+    for (const [id, route] of levels[0].route) {
+      await touch('touchStart',pos(levels[0].snakes[id][0]));
+      for (const target of route) await touch('touchMove',pos(target));
+      await touch('touchEnd');
+    }
+    await page.locator('#win').waitFor({timeout:2000});
+    assert.equal(submissions.length,1);
+    assert.equal(submissions[0].moves,13);
+    assert.equal(submissions[0].level,'1');
+    assert.equal(submissions[0].game,'schlangenpfade');
+    await page.click('#next');
+    await page.reload();
+    assert.equal(await page.textContent('#level'),'Level 2 / 25');
+    assert.equal(await page.textContent('#progress'),'1 / 25 gelöst');
+    await page.setViewportSize({width:320,height:640});
+    for (let i=0; i<levels.length; i++) {
+      await page.locator('#levels button').nth(i).evaluate(b=>b.click());
+      assert.equal(await page.textContent('#name'),levels[i].name);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    }
+    await page.setViewportSize({width:1240,height:850});
+    await page.locator('#levels button').first().click();
+    const box = await board.boundingBox();
+    const center = n => [box.x+(74+n%7*100)*box.width/748,box.y+(74+Math.floor(n/7)*100)*box.width/748];
+    await page.mouse.move(...center(16));
+    await page.mouse.down();
+    for (const n of [17,3,6]) await page.mouse.move(...center(n));
+    await page.mouse.up();
+    assert.equal(await page.textContent('#home'),'1 / 3');
+    assert.equal(await moves(),'6');
+    await page.goto('https://games.github.io/schlangenpfade/index.html');
+    assert.equal(await page.locator('[data-game-highscores]').count(),0);
+    assert.equal(await page.locator('#levels button').count(),25);
+    await page.emulateMedia({reducedMotion:'reduce'});
+    // Replay the complete campaign via actual board taps and the next-level button.
+    await page.evaluate(() => {
+      for (const [i,level] of snakeLevels.entries()) {
+        const canvas = document.querySelector('canvas');
+        const board = new SnakeBoard.Board(document.createElement('canvas'), level);
+        const tap = p => {
+          const [x,y] = board.point(p);
+          const box = canvas.getBoundingClientRect();
+          canvas.dispatchEvent(new PointerEvent('pointerdown', {
+            isPrimary:true, pointerId:1, clientX:box.left+x*box.width*2/canvas.width,
+            clientY:box.top+y*box.height*2/canvas.height
+          }));
+        };
+        for (const [id, route] of level.route) {
+          for (const p of route) {
+            document.querySelector('#hint').click();
+            tap(p);
+          }
+        }
+        if (document.querySelector('#win').hidden) throw Error('Level ' + (i+1));
+        if (i<24) document.querySelector('#next').click();
+      }
+    });
+    assert.equal(await page.textContent('#progress'),'25 / 25 gelöst');
+    assert.deepEqual(errors,[]);
+    console.log('Touch, mouse, keyboard, all level layouts, highscore, progress and static mode OK');
+  } finally { await browser.close(); }
+}
+
+run().catch(error => { console.error(error); process.exitCode = 1; });

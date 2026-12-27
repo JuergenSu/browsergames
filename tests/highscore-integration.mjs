@@ -118,8 +118,24 @@ test('mobile and desktop gallery, image links, detail views, refresh and previou
       const cards = page.locator('.game-card');
       const first = cards.first();
       const names = page.locator('#scores td:nth-child(2)');
+      async function checkHeader() {
+        const icons = await page.locator('header svg').evaluateAll(nodes => nodes.map(node => {
+          const {width,height} = node.getBoundingClientRect();
+          const {fill,stroke,color} = getComputedStyle(node.querySelector('path'));
+          return {width,height,fill,outlined:stroke===color};
+        }));
+        assert.deepEqual(icons,Array(2).fill({width:18,height:18,fill:'none',outlined:true}));
+      }
       await page.goto(base+'highscores.html');
       await first.waitFor();
+      await checkHeader();
+      const sheet = page.locator('link[href*="highscore/page.css"]');
+      // The icons must remain small outlines even if the page styles fail to load.
+      await sheet.evaluate(link=>{link.disabled=true;});
+      await checkHeader();
+      await sheet.evaluate(link=>{link.disabled=false;});
+      await page.waitForFunction(()=>getComputedStyle(document.querySelector('#refresh')).display==='flex');
+      assert.ok((await page.locator('#refresh').boundingBox()).height <= 48);
       assert.equal(calls,1);
       assert.equal(await cards.count(),Object.keys(games).length);
       assert.match(await first.textContent(),/Lena.*123 Züge/);
@@ -140,6 +156,8 @@ test('mobile and desktop gallery, image links, detail views, refresh and previou
       assert.match(page.url(),/game=schlangenpfade&level=75/);
       assert.match(await page.textContent('#intro'),/Lena/);
       await page.setViewportSize({width:360,height:780});
+      await checkHeader();
+      assert.ok((await page.locator('#refresh').boundingBox()).height <= 48);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       await page.selectOption('#level','11');
       await page.getByRole('cell',{name:'Älter'}).waitFor();

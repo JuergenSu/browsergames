@@ -41,7 +41,7 @@ p { color: var(--muted) }
 }
 .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .14em; color: #ffda80; margin-bottom: 8px }
 #intro { margin-top: 9px; overflow-wrap: anywhere }
-svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round }
+header svg { flex: none; vertical-align: middle }
 select, #refresh {
   color: inherit;
   font: inherit;
@@ -52,7 +52,7 @@ select, #refresh {
   background: #223450;
   cursor: pointer;
 }
-#refresh { font-size: 14px; font-weight: 650 }
+#refresh { flex: none; font-size: 14px; font-weight: 650 }
 #refresh:hover, select:hover { background: #2a4268 }
 .game-grid {
   display: grid;

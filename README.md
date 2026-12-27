@@ -200,7 +200,9 @@ Prüfungen: `node --test tests/wordle.test.cjs tests/wordle-ui.test.cjs`.
 
 ## Schlangenpfade
 
-In `schlangenpfade/index.html` gibt es 50 Labyrinthe. In der Levelauswahl wechselst du zwischen den bisherigen Leveln 1–25 und den schweren Leveln 26–50. In jedem schweren Level musst du mit fünf Schlangen rangieren und mindestens eine davon rückwärts ziehen.
+In `schlangenpfade/index.html` gibt es 75 Labyrinthe. Die Auswahl ist in „Start“ (1–25), „Schwer“ (26–50) und „Sehr schwer“ (51–75) unterteilt. Ab Level 26 musst du mit fünf Schlangen rangieren und mindestens eine davon rückwärts ziehen.
+
+In den Leveln 51–75 musst du mindestens siebenmal eine Schlange vor ihrem Ziel stehen lassen und mit einer anderen weiterspielen. In Level 74 und 75 sind es mindestens zehn solcher Wechsel. Du kannst dieselbe Schlange am Kopf und am Schwanz bewegen, ohne dass das als Wechsel zählt. Für die Rangliste zählt weiterhin jedes einzelne Feld.
 
 Ziehe mit Maus, Stift oder Finger am Kopf vorwärts oder am Schwanz mit dem weißen Ring rückwärts. Alternativ wählst du ein Ende aus und tippst ein freies Nachbarfeld an. Die Leertaste wechselt die Schlange, S wechselt zwischen Kopf und Schwanz. Bewege das gewählte Ende mit den Pfeiltasten. Jeder Schritt und jedes Zurückgehen mit „Zurück“ oder Z zählt als Zug. Ein Neustart setzt die Wertung zurück.
 
@@ -208,4 +210,4 @@ Der Körper folgt dem gezogenen Ende. Mauern und besetzte Felder sind gesperrt. 
 
 Gelöste Level und die jeweils niedrigste Zugzahl bleiben lokal gespeichert. Beim Öffnen startet das erste ungelöste Level. Auf PHP-Webspace wertet die gemeinsame Rangliste die Züge je Level und bei Gleichstand die Zeit ab dem ersten Zug. Die statische Version läuft auch ohne PHP. Zur Installation den Ordner `schlangenpfade/`, `start.html`, `highscore/games.json` und `highscore/leaderboard.js` aktualisieren.
 
-`node --test tests/schlangenpfade.test.cjs` prüft alle Level, spielt sämtliche Tipps bis zum Ziel durch und prüft für Level 26–50, dass reine Kopfzüge nicht ausreichen. Für den zusätzlichen Browsertest mit Playwright und Chromium dient `node tests/schlangenpfade-browser.cjs`. Bei Bedarf den Browserpfad über `CHROMIUM` setzen.
+`node --test tests/schlangenpfade.test.cjs` spielt sämtliche Tipps bis zum Ziel durch. Die Tests prüfen auch, dass ab Level 26 reine Kopfzüge nicht ausreichen und ab Level 51 die Mindestzahl der Wechsel nötig ist. Für den zusätzlichen Browsertest mit Playwright und Chromium dient `node tests/schlangenpfade-browser.cjs`. Bei Bedarf den Browserpfad über `CHROMIUM` setzen.

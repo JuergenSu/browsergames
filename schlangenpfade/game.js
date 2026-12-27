@@ -24,14 +24,15 @@
     return button;
   });
 
-  const hardStart = 25;
-  function showGroup(hard) {
-    $('original').setAttribute('aria-pressed', String(!hard));
-    $('hard').setAttribute('aria-pressed', String(hard));
-    levelButtons.forEach((button, i) => { button.hidden = (i >= hardStart) !== hard; });
+  const groupSize = 25;
+  const groups = [...document.querySelectorAll('.groups button')];
+  const groupOf = i => Math.floor(i / groupSize);
+
+  function showGroup(group) {
+    groups.forEach((button, i) => button.setAttribute('aria-pressed', String(i === group)));
+    levelButtons.forEach((button, i) => { button.hidden = groupOf(i) !== group; });
   }
-  $('original').addEventListener('click', () => showGroup(false));
-  $('hard').addEventListener('click', () => showGroup(true));
+  groups.forEach((button, i) => button.addEventListener('click', () => showGroup(i)));
 
   function progress() {
     const count = Object.keys(best).length;
@@ -95,9 +96,10 @@
     started = tip = drag = null;
     active = -1;
     tail = false;
-    showGroup(i >= hardStart);
+    const group = groupOf(i);
+    showGroup(group);
     $('win').hidden = true;
-    $('level').textContent = 'Level ' + (index + 1) + ' / ' + snakeLevels.length + (i >= hardStart ? ' · Schwer' : '');
+    $('level').textContent = 'Level ' + (index + 1) + ' / ' + snakeLevels.length + (group ? ' · ' + groups[group].querySelector('span').textContent : '');
     $('name').textContent = game.level.name;
     progress();
     update('Zieh am Kopf vorwärts oder am Schwanz rückwärts.');

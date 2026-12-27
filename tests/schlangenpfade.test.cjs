@@ -3,9 +3,9 @@ const assert = require('node:assert/strict');
 const levels = require('../schlangenpfade/levels.js');
 const { Game, move, adjacent, hint } = require('../schlangenpfade/engine.js');
 
-test('50 distinct mazes and names', () => {
-  assert.equal(levels.length, 50);
-  for (const field of ['map','name']) assert.equal(new Set(levels.map(l => String(l[field]))).size, 50);
+test('75 distinct mazes and names', () => {
+  assert.equal(levels.length, 75);
+  for (const field of ['map','name']) assert.equal(new Set(levels.map(l => String(l[field]))).size, 75);
 });
 
 for (const [index, level] of levels.entries()) {
@@ -97,6 +97,58 @@ test('each hard level needs a tail move, even if a different solution is tried',
           }
         }
       }
+    }
+  }
+});
+
+// A turn can include any number of steps with either end of the same snake.
+// Charge one interruption only when it is left on the board to move another.
+function solvableWithin(level, limit) {
+  const w = level.map[0].length;
+  const visited = new Map();
+
+  function solve(snakes, remaining) {
+    if (snakes.every(body => !body.length)) return true;
+    const key = snakes.join('/');
+    if (visited.get(key) >= remaining) return false;
+    visited.set(key, remaining);
+    const options = [];
+    for (const [id,body] of snakes.entries()) {
+      if (!body.length) continue;
+      const queue = [snakes];
+      const seen = new Set([body.join()]);
+      for (const state of queue) {
+        for (const tail of [false,true]) {
+          const end = state[id].at(tail ? -1 : 0);
+          for (const delta of [1,-1,w,-w]) {
+            const next = move(level,state,id,end+delta,tail);
+            if (!next) continue;
+            // Taking a reachable exit immediately only frees more space.
+            if (!next[id].length) return solve(next,remaining);
+            const position = next[id].join();
+            if (seen.has(position)) continue;
+            seen.add(position);
+            queue.push(next);
+            if (remaining) options.push(next);
+          }
+        }
+      }
+    }
+    return options.some(next => solve(next,remaining-1));
+  }
+  return solve(level.snakes, limit);
+}
+
+test('expert levels require at least seven interruptions and the finale at least ten', () => {
+  for (const [i,level] of levels.entries()) {
+    if (i < 25) continue;
+    const turns = level.route.filter(([id],j) => id !== level.route[j-1]?.[0]).length;
+    const interruptions = turns - level.snakes.length;
+    if (i < 50) {
+      assert.ok(interruptions <= 6,level.name);
+    } else {
+      assert.ok(interruptions >= (i === 74 ? 10 : 7),level.name);
+      assert.equal(solvableWithin(level,interruptions-1),false,level.name);
     }
   }
 });

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141931">
-<meta name="description" content="Ziehe die Schlangen durch 50 Labyrinthe zu ihren farbigen Löchern.">
+<meta name="description" content="Ziehe die Schlangen durch 75 Labyrinthe zu ihren farbigen Löchern.">
 <title>Schlangenpfade – Spielewelt</title>
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="../manifest.webmanifest">
@@ -56,10 +56,11 @@
  <aside>
   <section class="panel">
    <div class="top"><h2>Level</h2><span id="progress"></span></div>
-   <progress max="50" value="0" aria-label="Geschaffte Level"></progress>
+   <progress max="75" value="0" aria-label="Geschaffte Level"></progress>
    <div class="groups" role="group" aria-label="Levelgruppe">
-    <button id="original" aria-controls="levels">1–25</button>
-    <button id="hard" aria-controls="levels">26–50 · Schwer</button>
+    <button id="original" aria-controls="levels">1–25<span>Start</span></button>
+    <button id="hard" aria-controls="levels">26–50<span>Schwer</span></button>
+    <button id="expert" aria-controls="levels">51–75<span>Sehr schwer</span></button>
    </div>
    <nav id="levels" aria-label="Level wählen"></nav>
   </section>

@@ -76,8 +76,8 @@ async function run() {
     assert.equal(submissions[0].game,'schlangenpfade');
     await page.click('#next');
     await page.reload();
-    assert.equal(await page.textContent('#level'),'Level 2 / 50');
-    assert.equal(await page.textContent('#progress'),'1 / 50 gelöst');
+    assert.equal(await page.textContent('#level'),'Level 2 / 75');
+    assert.equal(await page.textContent('#progress'),'1 / 75 gelöst');
     await page.click('#hard');
     assert.equal(await page.locator('#levels button:visible').count(),25);
     await page.locator('#levels button').nth(25).click();
@@ -93,6 +93,19 @@ async function run() {
     await page.click('#hint');
     assert.match(await page.textContent('#status'),/Kopf/);
     await page.setViewportSize({width:320,height:640});
+    await page.click('#expert');
+    assert.equal(await page.locator('#levels button:visible').count(),25);
+    await page.locator('#levels button:visible').first().click();
+    assert.equal(await page.textContent('#level'),'Level 51 / 75 · Sehr schwer');
+    await page.click('#hint');
+    assert.match(await page.textContent('#status'),/Kopf|Schwanz/);
+    const expert = await board.boundingBox();
+    const cell = n => ({x:expert.x+(74+n%9*100)*expert.width/948,y:expert.y+(74+Math.floor(n/9)*100)*expert.width/948});
+    const [snake, firstPath, tail] = levels[50].route[0];
+    await touch('touchStart',cell(levels[50].snakes[snake].at(tail ? -1 : 0)));
+    for (const p of firstPath) await touch('touchMove',cell(p));
+    await touch('touchEnd');
+    assert.equal(Number(await moves()),firstPath.length);
     for (let i=0; i<levels.length; i++) {
       await page.locator('#levels button').nth(i).evaluate(b=>b.click());
       assert.equal(await page.textContent('#name'),levels[i].name);
@@ -117,11 +130,13 @@ async function run() {
     assert.equal(await moves(),'6');
     await page.goto('https://games.github.io/schlangenpfade/index.html');
     assert.equal(await page.locator('[data-game-highscores]').count(),0);
-    assert.equal(await page.locator('#levels button').count(),50);
+    assert.equal(await page.locator('#levels button').count(),75);
     await page.emulateMedia({reducedMotion:'reduce'});
     // Replay the complete campaign via actual board taps and the next-level button.
     await page.evaluate(() => {
       for (const [i,level] of snakeLevels.entries()) {
+        const current = document.querySelector('#levels [aria-current]');
+        if (current.hidden || Number(current.textContent) !== i+1) throw Error('Wrong group at level ' + (i+1));
         const canvas = document.querySelector('canvas');
         const board = new SnakeBoard.Board(document.createElement('canvas'), level);
         const tap = p => {
@@ -142,16 +157,18 @@ async function run() {
         if (i<snakeLevels.length-1) document.querySelector('#next').click();
       }
     });
-    assert.equal(await page.textContent('#progress'),'50 / 50 gelöst');
-    assert.equal(await page.textContent('#success'),'Alle 50 gelöst!');
-    await page.evaluate(() => {
-      const best = Object.fromEntries(Array.from({length:25},(_, i)=>[i,100]));
-      localStorage.setItem('spielewelt-schlangenpfade-v1',JSON.stringify(best));
-    });
-    await page.reload();
-    assert.equal(await page.textContent('#name'),levels[25].name);
-    assert.equal(await page.textContent('#progress'),'25 / 50 gelöst');
-    assert.equal(await page.getAttribute('#hard','aria-pressed'),'true');
+    assert.equal(await page.textContent('#progress'),'75 / 75 gelöst');
+    assert.equal(await page.textContent('#success'),'Alle 75 gelöst!');
+    for (const [solved,group] of [[25,'hard'],[50,'expert']]) {
+      await page.evaluate(count => {
+        const best = Object.fromEntries(Array.from({length:count},(_, i)=>[i,100]));
+        localStorage.setItem('spielewelt-schlangenpfade-v1',JSON.stringify(best));
+      },solved);
+      await page.reload();
+      assert.equal(await page.textContent('#name'),levels[solved].name);
+      assert.equal(await page.textContent('#progress'),solved + ' / 75 gelöst');
+      assert.equal(await page.getAttribute('#'+group,'aria-pressed'),'true');
+    }
     assert.deepEqual(errors,[]);
     console.log('Touch, mouse, keyboard, all level layouts, highscore, progress and static mode OK');
   } finally { await browser.close(); }

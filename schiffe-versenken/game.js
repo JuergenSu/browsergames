@@ -11,6 +11,8 @@
   const labels={miss:'Wasser',hit:'Treffer',sunk:'Versenkt',clear:'Sicheres Wasser'};
   let fleet=randomFleet(), selected=-1, vertical=false, drag=null, history=[];
   let match=null, timer=null, started=0, last={};
+  let online=null;
+  const lobby=onlineLobby(showOnline);
   const difficulty=()=>document.querySelector('[name=ai]:checked').value;
   const say=(text,error=false)=>{
     $('guidance').textContent=text;
@@ -253,12 +255,70 @@
     $('again').hidden=!match.winner;
     $('new').hidden=Boolean(match.winner);
     $('battle').dataset.state=match.winner?'finished':match.turn;
+    if(online){
+      $('turn').textContent=match.winner?(match.winner==='player'?'Gewonnen!':'Verloren') :
+        match.turn==='player'?'Du bist dran':online.opponent+' ist dran';
+      return;
+    }
     $('turn').textContent=(match.winner ? (match.winner==='player'?'Gewonnen!':'Die KI gewinnt') :
       (match.turn==='player'?'Du bist dran':'KI am Zug'))+' · '+ai[match.difficulty][0];
   }
 
+  function showOnline(view,previous) {
+    const {phase}=view;
+    const battle=phase==='battle'||phase==='finished';
+    online=phase==='solo'?null:view;
+    if($('restart').open && phase!=='battle')$('restart').close('cancel');
+    $('setup').hidden=!!online && phase!=='setup';
+    $('setup').inert=phase==='setup' && !!view.fleet;
+    $('setup').toggleAttribute('data-duel',phase==='setup');
+    $('battle').hidden=!battle;
+    $('opponent').textContent=battle?view.opponent:'Gegner';
+    $('again').textContent=battle?'Zur Lobby':'Nochmal spielen';
+    $('new').textContent=battle?'Partie verlassen':'Neue Runde';
+    $('restart').querySelector('[value=restart]').textContent=battle?'Verlassen':'Neue Runde';
+    if(!battle)match=null;
+    if(phase==='solo'){
+      $('start').textContent='Spiel starten →';
+      setup();
+    }else if(phase==='setup'){
+      if(previous?.phase!=='setup'){
+        fleet=randomFleet();
+        history=[];
+        select(-1);
+        window.scrollTo(0,0);
+      }
+      if(view.fleet){
+        fleet=view.fleet;
+        select(-1);
+        say('Aufstellung bestätigt.');
+      }
+      $('start').textContent=view.fleet?'Bereit ✓':'Bereit';
+    }else if(battle){
+      match={player:view.own,computer:view.enemy,turn:view.myTurn?'player':'computer',
+        winner:view.won===null?null:view.won?'player':'computer'};
+      last={enemy:view.enemy.last,own:view.own.last};
+      renderBattle();
+      let report=view.myTurn?'Wähle ein Feld beim Gegner.':'Warte auf den ersten Schuss.';
+      if(view.lastByMe!==null){
+        const board=view.lastByMe?view.enemy:view.own;
+        report=(view.lastByMe?'Du':view.opponent)+' · '+coordinate(board.last)+' · '+labels[board.marks[board.last]];
+      }
+      if(match.winner)report=view.won?'Alle zehn gegnerischen Schiffe versenkt.':'Deine Flotte wurde versenkt.';
+      $('report').textContent=report;
+      if(previous?.phase!=='battle'){
+        $('battle').scrollIntoView({block:'start'});
+        enemy[0].focus({preventScroll:true});
+      }
+    }else if(phase==='lobby' && previous?.phase!=='lobby')window.scrollTo(0,0);
+  }
+
   function shoot(side,p) {
     if(!match || $('restart').open)return;
+    if(online){
+      if(!match.winner && match.turn==='player' && match.computer.marks[p]==='')lobby.send('shoot',{p});
+      return;
+    }
     const shot=match.shoot(side,p);
     if(!shot)return;
     const id=side==='player'?'enemy':'own';
@@ -277,6 +337,11 @@
   });
   $('start').addEventListener('click',()=>{
     if(fleet.some(s=>!s.length))return;
+    if(online){
+      if(online.phase==='setup'&&!online.fleet)lobby.send('ready',{fleet});
+      return;
+    }
+    $('modes').hidden=true;
     match=new Match(fleet,difficulty());
     started=Date.now();last={};
     $('setup').hidden=true;$('battle').hidden=false;
@@ -285,21 +350,26 @@
     $('battle').scrollIntoView({block:'start'});
     enemy[0].focus({preventScroll:true});
   });
-  $('again').addEventListener('click',setup);
+  $('again').addEventListener('click',()=>online?lobby.send('back'):setup());
   $('new').addEventListener('click',()=>{
     clearTimeout(timer);
     if(match.winner)setup();
     else {$('restart').returnValue='cancel';$('restart').showModal();}
   });
   $('restart').addEventListener('close',()=>{
+    if(online){
+      if(online.phase==='battle' && $('restart').returnValue==='restart')lobby.send('quit');
+      return;
+    }
     if($('restart').returnValue==='restart')setup();
-    else if(match.turn==='computer')timer=setTimeout(()=>shoot('computer'),850);
+    else if(match?.turn==='computer')timer=setTimeout(()=>shoot('computer'),850);
   });
   function setup() {
     clearTimeout(timer);
+    $('modes').hidden=$('online-rules').hidden;
     match=null;history=[];fleet=randomFleet();select(-1);
     $('battle').hidden=true;$('setup').hidden=false;
     window.scrollTo(0,0);
   }
-  info();renderDock();
+  info();renderDock();lobby.start();
 })();

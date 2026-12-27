@@ -67,9 +67,12 @@ const fleet=randomFleet(()=>0);
     assert.match(await cell('dock',22).getAttribute('aria-label'),/Träger/);
     assert.match(await cell('dock',0).getAttribute('aria-label'),/frei/);
     await page.tap('#empty');
+    await page.waitForSelector("#dock .occupied",{state:"detached"});
+    await page.evaluate(()=>window.scrollTo(0,0));
     for(const ship of fleet){
       if(ship[1]-ship[0]===10)await page.tap('#rotate');
       await cell('dock',ship[0]).tap();
+      await cell('dock',ship.at(-1)).and(page.locator('.occupied')).waitFor();
     }
     assert.ok(await page.isEnabled('#start'));
     await page.tap('#empty');
@@ -119,6 +122,7 @@ const fleet=randomFleet(()=>0);
     assert.equal(scores.length,1);
     await page.goto('https://example.github.io/schiffe-versenken/index.html');
     assert.equal(await page.locator('[data-game-highscores]').count(),0);
+    assert.ok(await page.isHidden('#online'));
     await page.click('#start');
     await play();
     assert.match(await page.textContent('#turn'),/Gewonnen/);

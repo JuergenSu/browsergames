@@ -230,3 +230,15 @@ Die KI kennt nur ihre bisherigen Schüsse und die verbleibenden Schiffslängen. 
 Das Spiel läuft statisch. Auf PHP-Webspace zählt für jeden Schwierigkeitsgrad die niedrigste Schusszahl bei einem Sieg, bei Gleichstand die kürzere Zeit. Zur Installation den Spielordner, `start.html`, `highscores.html`, `highscore/games.json` und `highscore/leaderboard.js` aktualisieren.
 
 `node --test tests/schiffe-versenken.test.cjs` prüft die Spielregeln und die KI. Für den Browsertest mit Playwright und Chromium dient `node tests/schiffe-versenken-browser.cjs`. Bei Bedarf den Browserpfad über `CHROMIUM` setzen.
+
+### Multiplayer mit Lobby
+
+Auf dem PHP-Webspace öffnet „Multiplayer“ die Lobby von Schiffe versenken. Jede Person gibt einen eigenen Namen ein. Der gespeicherte Spielername wird vorgeschlagen. Namen sind keine Benutzerkonten. Wähle einen freien Spieler und drücke „Einladen“. Der andere Spieler hat 45 Sekunden zum Annehmen oder Ablehnen. Bis dahin sind beide reserviert. Mehrere Paare können unabhängig voneinander spielen.
+
+Nach der Zusage stellen beide ihre Flotte auf. Mit „Bereit“ wird die Aufstellung festgelegt. Der Server lost den ersten Zug aus und prüft Aufstellung, Zugfolge und Schüsse. Die Gegenseite erhält während der Partie nur bereits versenkte Schiffe und die bekannten Schussergebnisse. Ein Sieg im Duell zählt nicht für die KI-Ranglisten.
+
+Der Browser fragt etwa alle 1,5 Sekunden den aktuellen Stand ab. Ein Neuladen im selben Tab nimmt die Sitzung wieder auf, sofern der Browser Sitzungsspeicher erlaubt. Nach 30 Sekunden ohne Kontakt verschwindet ein freier Spieler aus der Lobby. Bei laufenden Duellen bleiben bis zu 90 Sekunden für eine Wiederverbindung. Beim nächsten Zugriff räumt der Server abgelaufene Sitzungen auf. Noch nicht bestätigte Aufstellungen werden nur lokal bearbeitet und gehen beim Neuladen verloren.
+
+Für das Update den kompletten Ordner `schiffe-versenken/` in die vorhandene Spielewelt kopieren. Der PHP-Prozess benötigt Schreibrechte für `data/`. Auf dem Server entstehen die Raumdateien unter `data/schiffe-versenken/`. Den Zugriff auf `data/` wie oben beschrieben sperren oder mit `SCHIFFE_DATA_DIR` einen beschreibbaren Ordner außerhalb des Webverzeichnisses festlegen. PHP ab 8.1 mit Dateisperren und HTTPS verwenden. Eine Datenbank oder ein dauerhaft laufender Prozess ist nicht erforderlich. GitHub Pages bietet weiterhin nur den KI-Modus an.
+
+`node tests/schiffe-online.mjs` testet die PHP-API mit den oben beschriebenen PHP-WebAssembly-Paketen. Mit Playwright und gesetztem `CHROMIUM` prüft der Test zusätzlich zwei unabhängige Browser-Sitzungen vom Beitritt bis zum Spielende.

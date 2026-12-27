@@ -15,9 +15,10 @@
     return pad(Math.floor(seconds / 60)) + ':' + pad(seconds % 60) + '.' + String(ms % 1000).padStart(3,'0');
   }
 
-  function result(metric, value) {
+  function result(id, metric, value) {
     if (metric === 'time') return duration(value);
-    const unit = metric === 'points' ? (value === 1 ? 'Punkt' : 'Punkte') : (value === 1 ? 'Zug' : 'Züge');
+    const unit = id === 'schiffe-versenken' ? (value === 1 ? 'Schuss' : 'Schüsse') :
+      metric === 'points' ? (value === 1 ? 'Punkt' : 'Punkte') : (value === 1 ? 'Zug' : 'Züge');
     return value.toLocaleString('de-DE') + ' ' + unit;
   }
 
@@ -28,7 +29,7 @@
 
   function levelsFor(id, recorded) {
     if (endless.includes(id)) return ['random'];
-    if (['patches','queens','zip'].includes(id)) {
+    if (['patches','queens','schiffe-versenken','zip'].includes(id)) {
       return [...new Set(['easy','medium','hard',...recorded])];
     }
     const count = { hitori:124, schlangenpfade:75 }[id] || 24;
@@ -52,7 +53,7 @@
     link.querySelector('h2').textContent = name;
     if (latest) {
       link.querySelector('.player').textContent = latest.name;
-      link.querySelector('strong').textContent = result(metric, latest.score);
+      link.querySelector('strong').textContent = result(id,metric,latest.score);
       link.querySelector('.meta span').textContent = label(id, latest.level);
       const when = link.querySelector('time');
       when.dateTime = latest.createdAt;
@@ -78,11 +79,12 @@
 
   function renderTable(data) {
     const {metric,order,entries} = data;
-    $('#metric').textContent = metrics[metric] + (order === 'desc' ? ' ↓ mehr ist besser' : ' ↑ weniger ist besser');
+    const title = data.game === 'schiffe-versenken' ? 'Schüsse' : metrics[metric];
+    $('#metric').textContent = title + (order === 'desc' ? ' ↓ mehr ist besser' : ' ↑ weniger ist besser');
     const rows = entries.map((entry,i) => {
       const row = document.createElement('tr');
       const score = metric === 'time' ? duration(entry.time) :
-        result(metric,entry[metric]) + ' · ' + duration(entry.time);
+        result(data.game,metric,entry[metric]) + ' · ' + duration(entry.time);
       const fields = [i+1,entry.name,score,date.format(new Date(entry.createdAt))];
       for (const value of fields) {
         const cell = document.createElement('td');
@@ -107,7 +109,7 @@
     $('h1').textContent = name;
     document.title = name + ' · Highscores';
     $('#intro').textContent = latest ?
-      'Letzter Eintrag · ' + latest.name + ' · ' + result(selected.metric,latest.score) + ' · ' +
+      'Letzter Eintrag · ' + latest.name + ' · ' + result(id,selected.metric,latest.score) + ' · ' +
         label(id,latest.level) + ' · ' + date.format(new Date(latest.createdAt)) : 'Noch kein Ergebnis';
     game.value = id;
     $('.filters').hidden = false;

@@ -184,6 +184,17 @@ test('mobile and desktop gallery, image links, detail views, refresh and previou
       seed([...scores,{...scores.at(-1),createdAt:'2026-05-01T09:05:01Z'}]);
       await page.click('#refresh');
       await first.getByText('Tetris Multiplayer').waitFor();
+      const win = {game:'schiffe-versenken',level:'hard',name:'Jana',moves:45,time:62780,submissionId:'ship-submission-1'};
+      assert.equal((await request('action=scores',win)).status,201);
+      await page.goto(base+'highscores.html');
+      const ships = page.locator('.game-card[href*="schiffe-versenken"]');
+      await ships.getByText('45 Schüsse').waitFor();
+      await ships.locator('img').click();
+      await names.first().waitFor();
+      assert.equal(await page.inputValue('#level'),'hard');
+      assert.deepEqual(await page.locator('#level option').allTextContents(),['Leicht','Mittel','Schwer']);
+      assert.match(await page.textContent('#scores'),/Jana.*45 Schüsse/);
+      assert.match(await page.textContent('#metric'),/Schüsse/);
       assert.deepEqual(errors,[]);
     } finally { await browser.close(); }
   });

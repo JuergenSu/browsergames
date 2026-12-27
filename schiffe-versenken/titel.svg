@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <title>Schiffe versenken</title>
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="1" y2=".6">
+      <stop stop-color="#081f40"/><stop offset=".56" stop-color="#0d4c6a"/><stop offset="1" stop-color="#0ca2a1"/>
+    </linearGradient>
+    <pattern id="grid" width="54" height="54" patternUnits="userSpaceOnUse">
+      <path d="M54 0H0V54" stroke="#92ffef" opacity=".35" stroke-width="2" fill="none"/>
+      <path d="M0 5V0H5" stroke="#c4fffa" stroke-width="3" opacity=".6" fill="none"/>
+    </pattern>
+    <linearGradient id="deck">
+      <stop stop-color="#88b4c6"/><stop offset=".48" stop-color="#c5e1e2"/><stop offset=".5" stop-color="#91becb"/><stop offset="1" stop-color="#6198b1"/>
+    </linearGradient>
+    <g id="turret" stroke="#113955" stroke-width="4">
+      <circle r="20" fill="#6996a9"/>
+      <path d="M-14 8V-9L-8-15H8L14-9V8L8 13H-8Z" fill="#d9eef0"/>
+      <path d="M-5-7V-34M5-7V-34" stroke-linecap="round" stroke-width="7"/>
+      <path d="M-6-8V-34M4-8V-34" stroke="#e1f4ec" stroke-width="2"/>
+    </g>
+    <path id="hull" d="M0-163Q-33-135-42-57L-42 121Q-42 155 0 155Q42 155 42 121L42-57Q33-135 0-163Z"/>
+  </defs>
+  <path fill="url(#sea)" d="M0 0H640V400H0Z"/>
+  <g transform="rotate(18 460 180)">
+    <path fill="url(#grid)" d="M-80-130H800V590H-80Z"/>
+    <g fill="#c1fcf8" stroke="#8ff8e4" stroke-width="3">
+      <circle cx="351" cy="135" r="7"/><circle cx="567" cy="297" r="7"/>
+      <circle cx="243" cy="351" r="7"/><circle cx="135" cy="135" r="7"/>
+    </g>
+    <g transform="translate(459 188)">
+      <path d="M0-156Q-60-122-76 147L-101 284H110L71 120Q52-109 0-156" fill="#6feee1" opacity=".28"/>
+      <path d="M-24-129Q-59-89-54 57M18-135Q52-105 55 27M-58 82L-65 128M56 69L64 153M-24 173L-37 264M17 172L26 220" fill="none" stroke="#aff9e6" stroke-width="6" stroke-linecap="round"/>
+      <use href="#hull" transform="translate(10 7)" fill="#09233c" opacity=".5"/>
+      <use href="#hull" fill="url(#deck)" stroke="#0a2b47" stroke-width="7"/>
+      <use href="#hull" transform="scale(.84 .94)" fill="none" stroke="#e1f2eb" stroke-width="2"/>
+      <use href="#turret" y="-83"/><use href="#turret" transform="translate(0 90) rotate(180)"/>
+      <rect x="-26" y="-47" width="52" height="104" rx="8" fill="#49748f" stroke="#12344c" stroke-width="5"/>
+      <path d="M-31-40L-18-49H18L31-40V-17H-31Z" fill="#e1f2eb" stroke="#143954" stroke-width="4"/>
+      <path d="M-22-33H22M-14 5H14M-14 32H14" stroke="#0e324c" stroke-width="10" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g transform="translate(477 136)" fill="none" stroke-linecap="round">
+    <circle r="75" stroke="#ff6335" stroke-width="8"/>
+    <circle r="65" stroke="#ffe699" stroke-width="2"/>
+    <path d="M-97 0H-48M48 0H97M0-97V-48M0 48V97" stroke="#ffce55" stroke-width="8"/>
+    <path d="M-17-17L17 17M17-17L-17 17" stroke="#ff5127" stroke-width="13"/>
+  </g>
+  <g font-family="system-ui,sans-serif" font-weight="900" stroke="#072741" stroke-width="8" paint-order="stroke">
+    <text x="34" y="188" textLength="307" lengthAdjust="spacingAndGlyphs" font-size="76" fill="#f3fffe">SCHIFFE</text>
+    <text x="34" y="251" textLength="311" lengthAdjust="spacingAndGlyphs" font-size="54" fill="#ffcf60">VERSENKEN</text>
+  </g>
+</svg>

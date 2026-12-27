@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#103752">
+<meta name="description" content="Platziere deine Flotte und spiele Schiffe versenken gegen den Computer in drei Schwierigkeitsstufen.">
+<title>Schiffe versenken · Spielewelt</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" sizes="180x180">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spielewelt">
+<script defer src="../pwa/install.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="icon-anchor" viewBox="0 0 32 32"><circle cx="16" cy="6" r="3.5"/><path d="M16 10v19M9 14h14M3 19q2 9 13 10 11-1 13-10M2 25l1-6 6 2m14 0 6-2 1 6"/></symbol>
+  <symbol id="icon-shuffle" viewBox="0 0 24 24"><path d="M3 6h2q4 0 7 6t7 6h3m-4-4 4 4-4 4M3 18h2q2 0 4-3m6-6q2-3 4-3h3m-4-4 4 4-4 4"/></symbol>
+  <symbol id="icon-rotate" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></symbol>
+  <symbol id="icon-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></symbol>
+</svg>
+<header>
+  <div class="wrap">
+    <h1><svg aria-hidden="true"><use href="#icon-anchor"/></svg>Schiffe versenken</h1>
+    <nav class="game-header-links">
+      <a data-game-highscores href="../highscores.html?game=schiffe-versenken">Highscores</a>
+      <a href="../start.html" data-php-home="../index.php">← Alle Spiele</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section id="setup">
+    <div class="panel map">
+      <div class="heading"><h2>Deine Flotte</h2><span class="tag">10 Schiffe</span></div>
+      <div id="dock" class="grid" role="group" aria-label="Schiffe platzieren"></div>
+      <p id="guidance" role="status"></p>
+      <div class="actions">
+        <button id="shuffle"><svg aria-hidden="true"><use href="#icon-shuffle"/></svg>Zufällig</button>
+        <button id="rotate" disabled><svg aria-hidden="true"><use href="#icon-rotate"/></svg>Drehen</button>
+        <button id="undo" disabled>↶ Zurück</button>
+      </div>
+    </div>
+    <div class="panel config">
+      <p class="kicker">Vor dem Start</p>
+      <h2>Flotte aufstellen</h2>
+      <p>Du kannst sofort starten oder die Schiffe neu platzieren. Halte auch diagonal ein Feld Abstand.</p>
+      <div id="fleet" aria-label="Schiff auswählen"></div>
+      <button id="empty">Alle Schiffe zurücknehmen</button>
+      <fieldset>
+        <legend>Stärke der KI</legend>
+        <div class="choices">
+          <label><input type="radio" name="ai" value="easy">Leicht</label>
+          <label><input type="radio" name="ai" value="medium" checked>Mittel</label>
+          <label><input type="radio" name="ai" value="hard">Schwer</label>
+        </div>
+      </fieldset>
+      <p id="ai-info"></p>
+      <button class="primary" id="start">Spiel starten <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
+  <section id="battle" hidden>
+    <div class="bar panel">
+      <div role="status"><h2 id="turn"></h2><p id="report"></p></div>
+      <div class="summary"><div class="counter"><b id="shots">0</b> <span id="unit">Schüsse</span></div>
+        <button id="again" class="primary" hidden>Nochmal spielen</button>
+      </div>
+    </div>
+    <div class="boards">
+      <section class="panel map">
+        <div class="heading"><h2><svg aria-hidden="true"><use href="#icon-target"/></svg>Gegner</h2><span class="tag" id="enemy-count"></span></div>
+        <div class="grid" id="enemy" role="group" aria-label="Auf die gegnerische Flotte schießen"></div>
+        <div id="enemy-fleet" class="tracker"></div>
+      </section>
+      <section class="panel map">
+        <div class="heading"><h2>Deine Flotte</h2><span class="tag" id="own-count"></span></div>
+        <div class="grid" id="own" role="group" aria-label="Eigene Flotte"></div>
+        <div id="own-fleet" class="tracker"></div>
+      </section>
+    </div>
+    <div class="bottom">
+      <div class="legend"><span>● Wasser</span><span>✕ Treffer</span><span>▰ Versenkt</span><span>· Sicheres Wasser</span></div>
+      <button id="new">Neue Runde</button>
+    </div>
+  </section>
+  <details>
+    <summary>Spielregeln und Steuerung</summary>
+    <p>Jede Flotte besteht aus einem Fünfer, zwei Vierern, drei Dreiern und vier Zweiern. Die Schiffe liegen waagerecht oder senkrecht. Zwischen ihnen bleibt in jeder Richtung mindestens ein Feld frei, auch diagonal.</p>
+    <p>Die Startaufstellung ist spielbereit. Wähle ein Schiff und tippe auf ein neues Startfeld oder ziehe das Schiff direkt dorthin. „Drehen“ ändert die Richtung. Mit den Pfeiltasten wechselst du das Feld, mit der Leertaste wählst du es aus oder feuerst.</p>
+    <p>Du beginnst. Triffst du, darfst du weiterschießen. Nach einem Fehlschuss wechselt der Zug. Kleine Punkte markieren Felder, auf denen kein Schiff mehr liegen kann. Sie kosten keinen Schuss.</p>
+    <p>Wer zuerst alle zehn Schiffe des Gegners versenkt, gewinnt. Für die Rangliste zählen bei einem Sieg deine Schüsse, bei Gleichstand die Zeit. Die KI kennt nur ihre bisherigen Schussergebnisse.</p>
+  </details>
+  <div data-player-profile></div>
+</main>
+<dialog id="restart">
+  <h2>Runde beenden?</h2><p>Die laufende Runde geht verloren.</p>
+  <form method="dialog" class="actions"><button value="cancel">Weiterspielen</button><button value="restart" class="primary">Neue Runde</button></form>
+</dialog>
+<script src="../highscore/client.js"></script>
+<script src="engine.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

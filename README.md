@@ -29,7 +29,7 @@ Alternativ kann `HIGHSCORE_DATA_DIR` als Server-Umgebungsvariable auf ein beschr
 
 Der Spielername (1–30 Zeichen) wird für ein Jahr als Cookie gespeichert und kann auf der Startseite, in den Spielen und in der Highscore-Ansicht geändert werden. Bereits gespeicherte Einträge behalten ihren bisherigen Namen.
 
-Alle 22 Spiele übermitteln nach Abschluss einer Runde ihre Zeit in Millisekunden und, soweit vorhanden, Züge oder Punkte. Ohne Namen wartet das Ergebnis auf die Eingabe. Bei Verbindungsproblemen lässt es sich mit „Erneut senden“ erneut übertragen, ohne einen doppelten Eintrag anzulegen. Wartende Ergebnisse bleiben bis zum Verlassen der Seite im Arbeitsspeicher. Nach dem Speichern des Namens erscheint nur „Hallo <Spielername>“ mit einem Stift zum Ändern; der Highscore-Link steht separat daneben.
+Alle 23 Spiele übermitteln nach einem erfolgreichen Abschluss ihre Zeit in Millisekunden und, soweit vorhanden, Züge oder Punkte. Ohne Namen wartet das Ergebnis auf die Eingabe. Bei Verbindungsproblemen lässt es sich mit „Erneut senden“ erneut übertragen, ohne einen doppelten Eintrag anzulegen. Wartende Ergebnisse bleiben bis zum Verlassen der Seite im Arbeitsspeicher. Nach dem Speichern des Namens erscheint nur „Hallo <Spielername>“ mit einem Stift zum Ändern; der Highscore-Link steht separat daneben.
 
 `highscores.html` zeigt alle installierten Spiele mit Vorschaubild, Spielername, Wertung, Level und Zeitpunkt des letzten gespeicherten Ergebnisses. Die neuesten Einträge stehen oben. Bei gleichem Zeitstempel entscheidet die Reihenfolge in der Datei. Spiele ohne Eintrag folgen alphabetisch. „Aktualisieren“ lädt die aktuellen Daten.
 
@@ -175,7 +175,7 @@ Mit denselben PHP-Testpaketen prüft `node tests/highscore-integration.mjs` die 
 
 Die gesamte Spielewelt kann auf einem Smartphone oder Laptop installiert werden. Auf `index.php` und `start.html` gibt es eine Installationsschaltfläche. Wenn Chrome oder Edge eine direkte Installation anbietet, öffnet sie den Browserdialog. Sonst zeigt die Schaltfläche die passenden Schritte für das Browsermenü an. Auf iPhone und iPad: in Safari öffnen → Teilen → Zum Home-Bildschirm → Hinzufügen. In installierten Fenstern wird der Installationsbereich ausgeblendet.
 
-Die installierte App heißt **Unsere Spielewelt**, hat ein eigenes Icon und öffnet `start.html` ohne normale Browserleiste. Die Startseite enthält alle 22 vorhandenen Spiele. `start_url`, `scope` und Icon-Pfade im Manifest sind relativ; die Installation funktioniert damit sowohl im Web-Root als auch unter `/games/` oder einem GitHub-Pages-Projektpfad. Die PHP-Startseite erkennt weiterhin neue Spielordner automatisch; die statische Startseite muss bei neuen Spielen ergänzt werden.
+Die installierte App heißt **Unsere Spielewelt**, hat ein eigenes Icon und öffnet `start.html` ohne normale Browserleiste. Die Startseite enthält alle 23 vorhandenen Spiele. `start_url`, `scope` und Icon-Pfade im Manifest sind relativ; die Installation funktioniert damit sowohl im Web-Root als auch unter `/games/` oder einem GitHub-Pages-Projektpfad. Die PHP-Startseite erkennt weiterhin neue Spielordner automatisch; die statische Startseite muss bei neuen Spielen ergänzt werden.
 
 Für die Installation ist HTTPS erforderlich (für lokale Entwicklung geht auch localhost). Ob und wie ein Installationsdialog erscheint, entscheidet der Browser. Ein abgelehnter Dialog oder eine gesperrte Installation verhindert das Spielen im Browser nicht.
 
@@ -220,3 +220,13 @@ Der Körper folgt dem gezogenen Ende. Mauern und besetzte Felder sind gesperrt. 
 Gelöste Level und die jeweils niedrigste Zugzahl bleiben lokal gespeichert. Beim Öffnen startet das erste ungelöste Level. Auf PHP-Webspace wertet die gemeinsame Rangliste die Züge je Level und bei Gleichstand die Zeit ab dem ersten Zug. Die statische Version läuft auch ohne PHP. Zur Installation den Ordner `schlangenpfade/`, `start.html`, `highscore/games.json` und `highscore/leaderboard.js` aktualisieren.
 
 `node --test tests/schlangenpfade.test.cjs` spielt sämtliche Tipps bis zum Ziel durch. Die Tests prüfen auch, dass ab Level 26 reine Kopfzüge nicht ausreichen und ab Level 51 die Mindestzahl der Wechsel nötig ist. Für den zusätzlichen Browsertest mit Playwright und Chromium dient `node tests/schlangenpfade-browser.cjs`. Bei Bedarf den Browserpfad über `CHROMIUM` setzen.
+
+## Schiffe versenken
+
+In `schiffe-versenken/index.html` spielst du gegen den Computer. Die zehn Schiffe (5, 4, 4, 3, 3, 3, 2, 2, 2, 2 Felder) dürfen sich auf dem 10×10-Feld auch diagonal nicht berühren. Du kannst die Flotte zufällig aufstellen, Schiffe ziehen oder sie durch Antippen und Drehen platzieren. Jeder Treffer gibt einen weiteren Schuss, auch beim Versenken.
+
+Die KI kennt nur ihre bisherigen Schüsse und die verbleibenden Schiffslängen. Auf „Leicht“ schießt sie zufällig, auf „Mittel“ untersucht sie Nachbarfelder von Treffern. Auf „Schwer“ berücksichtigt sie zusätzlich alle noch möglichen Schiffslagen. Sicheres Wasser wird für beide Seiten automatisch markiert.
+
+Das Spiel läuft statisch. Auf PHP-Webspace zählt für jeden Schwierigkeitsgrad die niedrigste Schusszahl bei einem Sieg, bei Gleichstand die kürzere Zeit. Zur Installation den Spielordner, `start.html`, `highscores.html`, `highscore/games.json` und `highscore/leaderboard.js` aktualisieren.
+
+`node --test tests/schiffe-versenken.test.cjs` prüft die Spielregeln und die KI. Für den Browsertest mit Playwright und Chromium dient `node tests/schiffe-versenken-browser.cjs`. Bei Bedarf den Browserpfad über `CHROMIUM` setzen.

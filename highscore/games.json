@@ -59,6 +59,11 @@
     "metric": "time",
     "order": "asc"
   },
+  "schiffe-versenken": {
+    "name": "Schiffe versenken",
+    "metric": "moves",
+    "order": "asc"
+  },
   "schlangenpfade": {
     "name": "Schlangenpfade",
     "metric": "moves",

@@ -31,7 +31,13 @@ Der Spielername (1–30 Zeichen) wird für ein Jahr als Cookie gespeichert und k
 
 Alle 22 Spiele übermitteln nach Abschluss einer Runde ihre Zeit in Millisekunden und, soweit vorhanden, Züge oder Punkte. Ohne Namen wartet das Ergebnis auf die Eingabe. Bei Verbindungsproblemen lässt es sich mit „Erneut senden“ erneut übertragen, ohne einen doppelten Eintrag anzulegen. Wartende Ergebnisse bleiben bis zum Verlassen der Seite im Arbeitsspeicher. Nach dem Speichern des Namens erscheint nur „Hallo <Spielername>“ mit einem Stift zum Ändern; der Highscore-Link steht separat daneben.
 
-`highscores.html` zeigt die besten zehn Runden je Spiel und Level bzw. Schwierigkeitsgrad. Jede Runde zählt; ein Name kann mehrfach vorkommen. Bei gleicher Hauptwertung entscheidet die Zeit, danach der frühere Eintrag. Zufallsrunden sind eine eigene Kategorie und wegen unterschiedlicher Rätsel nur eingeschränkt vergleichbar.
+`highscores.html` zeigt alle installierten Spiele mit Vorschaubild, Spielername, Wertung, Level und Zeitpunkt des letzten gespeicherten Ergebnisses. Die neuesten Einträge stehen oben. Bei gleichem Zeitstempel entscheidet die Reihenfolge in der Datei. Spiele ohne Eintrag folgen alphabetisch. „Aktualisieren“ lädt die aktuellen Daten.
+
+Ein Klick auf die Kachel öffnet die besten zehn Runden für das angezeigte Spiel und Level, beispielsweise `highscores.html?game=schlangenpfade&level=75`. Der letzte Eintrag des Spiels steht über der Tabelle, auch wenn er die Top 10 verfehlt hat. Links mit ausschließlich `?game=…` öffnen die zuletzt gespielte Kategorie. „Alle Highscores“ führt zur Übersicht zurück.
+
+Für das Update auf dem PHP-Webspace `highscores.html`, `highscore/api.php`, `highscore/leaderboard.js` und `highscore/page.css` zusammen aktualisieren. Die bisherigen Ergebnisdateien bleiben unverändert. GitHub Pages unterstützt die PHP-Ranglisten weiterhin nicht.
+
+Die Rangliste zeigt die besten zehn Runden je Spiel und Level bzw. Schwierigkeitsgrad. Jede Runde zählt; ein Name kann mehrfach vorkommen. Bei gleicher Hauptwertung entscheidet die Zeit, danach der frühere Eintrag. Zufallsrunden sind eine eigene Kategorie und wegen unterschiedlicher Rätsel nur eingeschränkt vergleichbar.
 
 ## Weitere Spiele ergänzen
 
@@ -64,7 +70,8 @@ Level sind positive Zahlen bis 9999 oder `easy`, `medium`, `hard`, `expert`, `ra
 
 ## PHP-API
 
-- `GET highscore/api.php?action=games`: registrierte Spiele mit Wertung.
+- `GET highscore/api.php?action=games` liefert die registrierten Spiele mit Wertung.
+- `GET highscore/api.php?action=overview` liefert die sortierte Galerie mit Bildpfad `cover` und jüngster Runde `latest` je Spiel. Ohne Eintrag ist `latest` gleich `null`.
 - `GET highscore/api.php?action=scores&game=zip&level=easy`: Top 10 und vorhandene Level.
 - `POST highscore/api.php?action=scores`: JSON mit `game`, `level` (String), `time`, Hauptwertung, `name` und eindeutiger `submissionId`. Der Browser-Client erzeugt diese ID automatisch und verwendet sie bei einer Wiederholung erneut. Neue Einträge liefern HTTP 201, Wiederholungen HTTP 200.
 
@@ -161,6 +168,8 @@ node tests/tetris-integration.mjs
 `PHP_WASM_MODULES` kann auf ein separates `node_modules`-Verzeichnis zeigen. Die Integration prüft HTTP-Methode, JSON, Herkunftsschutz, persistente Raumdateien, Namensanzeige, Linienangriffe, erneute Zustellungen, späten Beitritt und das Verlassen des Raums.
 
 
+
+Mit denselben PHP-Testpaketen prüft `node tests/highscore-integration.mjs` die Highscore-API mit isolierten Beispieldaten. Ist Playwright installiert und `CHROMIUM` auf den Pfad zur Chromium-Anwendung gesetzt, prüft der Test zusätzlich die Galerie, die Bilder, die Navigation sowie die Darstellung auf kleinen und großen Bildschirmen.
 
 ## Als App installieren (PWA)
 

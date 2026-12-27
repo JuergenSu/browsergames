@@ -1,5 +1,13 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Highscores · Spielewelt</title><link rel="stylesheet" href="highscore/page.css"><script defer src="highscore/client.js"></script><script defer src="highscore/leaderboard.js"></script>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10192c">
+<title>Highscores · Spielewelt</title>
+<link rel="stylesheet" href="highscore/page.css">
+<script defer src="highscore/client.js"></script>
+<script defer src="highscore/leaderboard.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
@@ -9,5 +17,46 @@
 <meta name="apple-mobile-web-app-title" content="Spielewelt">
 <script defer src="pwa/install.js"></script>
 </head>
-<body><main><nav><a href="./">← Alle Spiele</a><a id="play" href="./">Spiel starten →</a></nav><h1>Die besten 10</h1><p>Ranglisten je Spiel und Level. Zeit wird in Minuten:Sekunden angezeigt. Bei gleicher Hauptwertung entscheidet die schnellere Zeit, danach der frühere Eintrag. Jede abgeschlossene Runde zählt.</p><div class="filters"><label>Spiel<select id="game"></select></label><label>Level / Schwierigkeit<select id="level"></select></label><button id="refresh" type="button">Aktualisieren</button></div><p id="message" role="status" aria-live="polite">Highscores werden geladen …</p><div class="table-wrap"><table><thead><tr><th scope="col">Platz</th><th scope="col">Name</th><th scope="col" id="metric">Ergebnis</th><th scope="col">Erreicht am</th></tr></thead><tbody id="scores"></tbody></table></div><div data-player-profile></div></main></body></html>
-
+<body>
+<main>
+  <nav aria-label="Seitennavigation">
+    <a id="back" href="./">← Alle Spiele</a>
+    <a id="play" hidden>Spiel starten →</a>
+  </nav>
+  <header>
+    <div>
+      <p class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5c0 10-12 10-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7M12 15v6m-5 0h10"/></svg> Spielewelt</p>
+      <h1>Highscores</h1>
+      <p id="intro">Die letzten Ergebnisse aller Spiele, neueste zuerst.</p>
+    </div>
+    <button id="refresh" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></svg>Aktualisieren</button>
+  </header>
+  <div class="filters" hidden>
+    <label>Spiel<select id="game"></select></label>
+    <label>Level / Schwierigkeit<select id="level"></select></label>
+  </div>
+  <p id="message" role="status" aria-live="polite">Highscores werden geladen …</p>
+  <section id="gallery" class="game-grid" aria-label="Letzte Ergebnisse nach Spiel" hidden></section>
+  <section id="detail" hidden aria-label="Rangliste">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Platz</th><th scope="col">Name</th><th scope="col" id="metric">Ergebnis</th><th scope="col">Erreicht am</th></tr></thead>
+        <tbody id="scores"></tbody>
+      </table>
+    </div>
+    <p class="note">Zeiten in Minuten und Sekunden. Bei gleicher Wertung entscheidet die schnellere Zeit, danach der frühere Eintrag.</p>
+  </section>
+  <div data-player-profile></div>
+</main>
+<template id="card">
+  <a class="game-card">
+    <div class="cover"><img alt="" loading="lazy" decoding="async"></div>
+    <div class="card-body">
+      <div class="card-title"><h2></h2><span aria-hidden="true">→</span></div>
+      <div class="result"><bdi class="player"></bdi><strong></strong></div>
+      <div class="meta"><span></span><time></time></div>
+    </div>
+  </a>
+</template>
+</body>
+</html>

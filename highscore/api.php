@@ -34,6 +34,46 @@ function validValue($value): bool
     return is_int($value) && $value >= 0 && $value <= 1000000000000;
 }
 
+function overview(array $catalog, array $records): array
+{
+    // Compare all rounds, including those outside the level's top ten.
+    // Later file positions break ties when submissions share a timestamp.
+    $latest = [];
+    foreach ($records as $position => $entry) {
+        $id = $entry['game'];
+        $key = [new DateTimeImmutable($entry['createdAt']), $position];
+        if (!isset($latest[$id]) || $key > $latest[$id]) {
+            $latest[$id] = $key;
+        }
+    }
+
+    foreach ($catalog as $index => $game) {
+        $id = $game['id'];
+        $base = $id . '/titel.';
+        $cover = null;
+        foreach (['jpg', 'svg'] as $extension) {
+            if (is_file(dirname(__DIR__) . '/' . $base . $extension)) {
+                $cover = $base . $extension;
+                break;
+            }
+        }
+        $round = null;
+        if (isset($latest[$id])) {
+            $entry = $records[$latest[$id][1]];
+            $round = [
+                'name' => $entry['name'], 'level' => $entry['level'],
+                'createdAt' => $entry['createdAt'], 'score' => $entry[$game['metric']],
+            ];
+        }
+        $catalog[$index] += ['cover' => $cover, 'latest' => $round];
+    }
+    // The catalog starts in alphabetical order. Stable sorting keeps this
+    // order for games that have not recorded any results yet.
+    usort($catalog, static fn(array $a, array $b): int =>
+        ($latest[$b['id']] ?? []) <=> ($latest[$a['id']] ?? []));
+    return $catalog;
+}
+
 $lock = null;
 $temporary = null;
 try {
@@ -46,7 +86,7 @@ try {
     }
     $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
     $action = $_GET['action'] ?? 'scores';
-    if ($action === 'games') {
+    if ($action === 'games' || $action === 'overview') {
         if ($method !== 'GET') {
             header('Allow: GET');
             respond(405, ['error' => 'Methode nicht erlaubt']);
@@ -58,9 +98,10 @@ try {
             }
         }
         usort($catalog, static fn(array $a, array $b): int => strnatcasecmp($a['name'], $b['name']));
-        respond(200, $catalog);
-    }
-    if ($action !== 'scores') {
+        if ($action === 'games') {
+            respond(200, $catalog);
+        }
+    } elseif ($action !== 'scores') {
         respond(404, ['error' => 'Unbekannte Aktion']);
     }
     if (!in_array($method, ['GET', 'POST'], true)) {
@@ -120,7 +161,7 @@ try {
                 $record[$metric] = $input[$metric];
             }
         }
-    } else {
+    } elseif ($action === 'scores') {
         $game = $_GET['game'] ?? null;
         $level = $_GET['level'] ?? '';
         if (!is_string($game) || !isset($games[$game]) || !is_string($level)) {
@@ -141,7 +182,9 @@ try {
     }
     $records = loadRecords($filename);
     $status = 200;
-    if ($record !== null) {
+    if ($action === 'overview') {
+        $response = overview($catalog, $records);
+    } elseif ($record !== null) {
         $exists = false;
         foreach ($records as $existing) {
             if ($existing['submissionId'] === $record['submissionId']) {

@@ -10,7 +10,7 @@
     *{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 0% 3%,#e9dffb 0,transparent 36%),radial-gradient(ellipse at 95% 100%,#ffecde 0,transparent 35%),var(--paper);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
     button,select{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #9b84dd;outline-offset:3px}
     .shell{max-width:1090px;margin:0 auto;padding:29px 23px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:13px;margin-bottom:26px}.identity{display:flex;align-items:center;gap:14px}
-    .logo{width:54px;height:54px;display:grid;place-items:center;border-radius:16px;background:#7359bd;color:#fff;font-size:30px;box-shadow:0 11px 26px #7359bd3e}.brand{font-size:25px;line-height:1;font-weight:900;letter-spacing:-1.4px}.tagline{color:#9890aa;font-size:12px;margin-top:6px}.offline{border-radius:99px;background:#fff;padding:10px 15px;color:#8e7ea9;border:1px solid #e7e1f2;font-size:11px;font-weight:800}
+    .logo{width:54px;height:54px;display:grid;place-items:center;border-radius:16px;background:#7359bd;color:#fff;font-size:30px;box-shadow:0 11px 26px #7359bd3e}.brand{font-size:25px;line-height:1;font-weight:900;letter-spacing:-1.4px}.tagline{color:#9890aa;font-size:12px;margin-top:6px}
     .layout{display:grid;grid-template-columns:minmax(0,650px) minmax(255px,1fr);gap:25px;align-items:start}.game,.side-card{border:1px solid #ece7f3;border-radius:25px;background:rgba(255,255,255,.97);box-shadow:var(--shadow)}.game{padding:25px 29px 25px}.side-card{padding:25px 23px}
     .game-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}.eyebrow{font-size:10px;font-weight:850;letter-spacing:.12em;color:#a6a0b6;text-transform:uppercase}.game-heading h1{margin:3px 0 0;font-size:24px;letter-spacing:-.75px;line-height:1.15}
     .level-select{appearance:none;background:#f8f6fc url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%237f6c9d" stroke-width="2.5"%3E%3Cpath d="m6 9 6 6 6-6"/%3E%3C/svg%3E') no-repeat right 10px center;border:1px solid #e9e3f0;padding:9px 33px 9px 10px;border-radius:11px;color:#68587e;font-size:12px;font-weight:800}
@@ -25,8 +25,66 @@
     .tip{background:#f5f0ff;padding:14px;border-radius:13px;margin:5px 0 17px;font-size:11px;color:#817495;line-height:1.6}.tip strong{font-size:12px;display:block;color:#665487;margin-bottom:3px}.settings{display:flex;flex-direction:column;gap:12px;padding-bottom:19px}.setting{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;font-weight:750;color:#695d78;cursor:pointer}.setting input{appearance:none;width:33px;height:19px;background:#dad5e4;border-radius:99px;position:relative;flex:none;cursor:pointer;transition:background .15s}.setting input:checked{background:var(--purple)}.setting input::after{content:"";position:absolute;top:3px;left:3px;width:13px;height:13px;border-radius:50%;background:white;transition:transform .15s}.setting input:checked::after{transform:translateX(14px)}
     .new{width:100%;border:1px solid #d9cef0;color:#7056a7;font-size:12px;font-weight:850;padding:13px;border-radius:12px;background:#f0eafa}.new:hover{background:#e6def6}.foot{font-size:10px;color:#aca4b5;text-align:center;margin-top:16px}
     .win{position:absolute;inset:0;border-radius:12px;background:#fffffff1;backdrop-filter:blur(5px);z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:13px;padding:20px}.win[hidden]{display:none}.win-icon{width:70px;height:70px;border-radius:50%;background:#ede2ff;color:#6545a7;font-size:36px;display:grid;place-items:center}.win h2{font-size:27px;margin:0;letter-spacing:-1px}.win p{margin:0;color:#8d839c;font-size:13px}.win .btn{padding:12px 22px}
-    @media(max-width:850px){.layout{grid-template-columns:1fr;max-width:690px;margin:auto}.shell{max-width:720px;padding:19px 14px 30px}.top{margin-bottom:18px}.game{padding:20px 19px}.side-card{padding:21px}.offline{display:none}}
+    @media(max-width:850px){.layout{grid-template-columns:1fr;max-width:690px;margin:auto}.shell{max-width:720px;padding:19px 14px 30px}.top{margin-bottom:18px}.game{padding:20px 19px}.side-card{padding:21px}}
     @media(max-width:380px){.shell{padding:11px 8px}.game{padding:16px 10px}.game-heading h1{font-size:19px}.level-select{font-size:11px;max-width:128px}.stat{padding:8px}.stat b{font-size:17px}.buttons .btn{font-size:11px;padding:10px 3px}}
+    .symbols{position:absolute;width:0;height:0;overflow:hidden}
+    .piece{display:inline-block;width:1em;height:1em;vertical-align:middle;pointer-events:none}
+    .logo .piece,.win-icon .piece{width:82%;height:82%}
+    .cell.queen .mark{position:absolute;inset:5%;display:grid;place-items:center;pointer-events:none}
+    .cell.queen .piece{width:100%;height:100%;max-width:62px;max-height:62px}
+    .themes{display:flex;gap:4px;padding:4px;border:1px solid #e6e0ef;border-radius:16px;background:#eeeaf6}
+    .themes button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:5px 14px;border:0;border-radius:12px;background:none;color:#665d79;font-size:13px;font-weight:800}
+    .themes .piece{font-size:26px}
+    .themes button:hover{background:#ffffff80}
+    .themes button[aria-pressed=true]{color:var(--purple-dark);background:#fff;box-shadow:0 2px 6px #30254c20}
+    .top{flex-wrap:wrap}
+    .top .game-header-links{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .top .game-highscore-link{color:#655582;text-decoration:none;background:white;border:1px solid #e8e1f3;border-radius:20px;padding:10px 13px;font-size:12px;font-weight:750}
+    .side-card p,.tagline,.notice,.foot{color:#706780}
+    .eyebrow,.stat small,.stat b span{color:#776e88}
+    .tip .piece{font-size:20px}
+    #piece-example{white-space:nowrap}
+    .notice.error{color:#b32b47}
+    .notice.success{color:#13725f}
+    .tip{color:#695a7c}
+    body[data-theme="mewdoku"]{--purple:#16786c;--purple-dark:#11584f;--ink:#243e3b;--shadow:0 16px 54px #34473610;background:radial-gradient(ellipse at 5% 0%,#d3f0e5,transparent 42%),radial-gradient(ellipse at 98% 90%,#ffdec6,transparent 45%),#fffbf3}
+    [data-theme="mewdoku"] .logo{background:#16786c;box-shadow:0 9px 24px #16625325}
+    [data-theme="mewdoku"] .themes{background:#d8eee4;border-color:#c7e4d8}
+    [data-theme="mewdoku"] :is(.stat,.level-select,.rule-icon,.tip,.new,.win-icon){background-color:#e8f6ef;color:#165c52}
+    [data-theme="mewdoku"] :is(.game,.side-card,.level-select,.btn:not(.primary),.new,.game-highscore-link){border-color:#d6e6de}
+    [data-theme="mewdoku"] :is(.btn:not(.primary),.game-highscore-link,.tip strong,.setting,.themes button){color:#165c52}
+    [data-theme="mewdoku"] :is(.btn:not(.primary),.new,.game-highscore-link):hover{background:#d6efe2}
+    [data-theme="mewdoku"] :is(.eyebrow,.stat small,.stat b span,.notice:not(.error,.success),.tagline,.rule p,.foot,.win p){color:#516c68}
+    [data-theme="mewdoku"] .progress{background:linear-gradient(90deg,#168577,#76c498)}
+    [data-theme="mewdoku"] .board{border-color:#293e3d}
+    [data-theme="mewdoku"] .cell.conflict .mark{filter:drop-shadow(0 0 2px #c61331)}
+    [data-theme="mewdoku"] .cell.conflict{box-shadow:inset 0 0 0 3px #d13d55}
+    [data-theme="mewdoku"] .cell.conflict.hint{box-shadow:inset 0 0 0 4px #ffbc4b}
+    @media(max-width:850px){
+      .top{gap:12px;margin-bottom:12px}
+      .themes{order:3;flex:0 0 100%}
+      .top .game-header-links{margin-left:auto}
+    }
+    @media(max-width:550px){
+      .logo{width:42px;height:42px;border-radius:13px}
+      .identity{gap:9px}
+      .brand{font-size:22px}
+      .tagline{display:none}
+      .top .game-header-links{gap:5px}
+      .top .game-highscore-link{padding:9px 8px;font-size:11px}
+      .themes button{padding:4px 7px}
+      .game-heading h1{font-size:19px}
+      .game-heading{gap:6px}
+      .game-heading label{flex:none}
+      .level-select{padding-left:7px;padding-right:27px;background-position:right 7px center}
+      .win{gap:8px;padding:12px}
+      .win h2{font-size:22px}
+    }
+    @media(max-width:365px){
+      .top{gap:8px}
+      .top .game-header-links{flex-direction:column;align-items:stretch}
+      .top .game-highscore-link{text-align:center;padding:5px 10px}
+    }
     @media(prefers-reduced-motion:reduce){*{transition:none!important}}
   </style>
 
@@ -40,14 +98,41 @@
 <script defer src="../pwa/install.js"></script>
 </head>
 <body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="cat" viewBox="0 0 64 64">
+      <path d="M7 29 8 10Q8 5 13 8L24 16Q32 14 40 16L51 8Q56 5 56 10L57 29C66 51 49 58 32 58S-2 51 7 29Z" fill="#ffb24e" stroke="#432b30" stroke-width="3.3" stroke-linejoin="round"/>
+      <path d="M12 14 21 21 12 25ZM52 14 43 21 52 25Z" fill="#f57b71"/>
+      <path d="M23 18 26 24M32 17V25M41 18 38 24" fill="none" stroke="#bc5928" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M10 44Q14 39 22 42Q32 34 42 42Q50 39 54 44C54 59 10 59 10 44" fill="#fff6da"/>
+      <g fill="#382436">
+        <ellipse cx="20" cy="33" rx="4" ry="5.6"/><ellipse cx="44" cy="33" rx="4" ry="5.6"/>
+        <path d="M28 40Q28 38 32 38T36 40L32 44Z"/>
+      </g>
+      <g fill="white"><circle cx="19" cy="31" r="1.5"/><circle cx="43" cy="31" r="1.5"/></g>
+      <path d="M32 43Q29 50 25 46M32 43Q35 50 39 46M14 41 3 39M14 45 4 48M50 41 61 39M50 45 60 48" fill="none" stroke="#432b30" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="crown" viewBox="0 0 64 64">
+      <g stroke="#654321" stroke-width="3" stroke-linejoin="round" fill="#ffc842">
+        <path d="M13 46 6 19 21 30 32 11 43 30 58 19 51 46Z"/>
+        <rect x="12" y="46" width="40" height="8" rx="3"/>
+        <circle cx="6" cy="18" r="4"/><circle cx="58" cy="18" r="4"/><circle cx="32" cy="10" r="4"/>
+      </g>
+      <path d="m32 26 6 8-6 7-6-7Z" fill="#8a4ab4"/>
+    </symbol>
+  </svg>
   <div class="shell">
-    <header class="top"><div class="identity"><div class="logo" aria-hidden="true">♛</div><div><div class="brand">Queens</div><div class="tagline">Eine Krone pro Farbe, Zeile und Spalte</div></div></div><div class="offline">● Offline spielbar</div><nav class="game-header-links" aria-label="Spielnavigation"><a class="game-highscore-link" data-game-highscores href="../highscores.html?game=queens">🏆 Highscores</a><a class="game-highscore-link game-back-link" href="../start.html" data-php-home="../index.php">← Alle Spiele</a></nav></header>
+    <header class="top"><div class="identity"><div class="logo" aria-hidden="true">♛</div><div><div class="brand">Queens</div><div class="tagline">Eine Krone pro Farbe, Zeile und Spalte</div></div></div>
+      <div class="themes" role="group" aria-label="Design wählen">
+        <button type="button" data-choice="queens" aria-pressed="true"><svg class="piece" aria-hidden="true"><use href="#crown"/></svg>Queens</button>
+        <button type="button" data-choice="mewdoku" aria-pressed="false"><svg class="piece" aria-hidden="true"><use href="#cat"/></svg>Mewdoku</button>
+      </div>
+      <nav class="game-header-links" aria-label="Spielnavigation"><a class="game-highscore-link" data-game-highscores href="../highscores.html?game=queens">🏆 Highscores</a><a class="game-highscore-link game-back-link" href="../start.html" data-php-home="../index.php">← Alle Spiele</a></nav></header>
     <main class="layout">
       <section class="game" aria-label="Queens-Spiel">
         <div class="game-heading"><div><div class="eyebrow" id="edition">Rätsel 01</div><h1>Setze die Kronen</h1></div><label><span class="eyebrow" style="display:block;margin-bottom:4px">Schwierigkeit</span><select id="level" class="level-select" aria-label="Schwierigkeitsgrad"><option value="easy">Leicht · 6 × 6</option><option value="medium">Mittel · 7 × 7</option><option value="hard">Schwer · 8 × 8</option></select></label></div>
-        <div class="stats"><div class="stat"><small>Zeit</small><b id="time">00:00</b></div><div class="stat"><small>Kronen</small><b><span id="crowns" style="font:inherit;color:inherit">0</span><span id="total"> / 6</span></b></div><div class="stat"><small>Kreuze</small><b id="crosses">0</b></div></div>
+        <div class="stats"><div class="stat"><small>Zeit</small><b id="time">00:00</b></div><div class="stat"><small id="piece-count">Kronen</small><b><span id="crowns" style="font:inherit;color:inherit">0</span><span id="total"> / 6</span></b></div><div class="stat"><small>Kreuze</small><b id="crosses">0</b></div></div>
         <div class="progress-track"><div id="progress" class="progress"></div></div>
-        <div class="board-shell"><div id="board" class="board" role="grid" tabindex="0" aria-label="Farbiges Queens-Raster. Mit Pfeiltasten navigieren, mit Leertaste markieren."></div><div id="win" class="win" hidden><div class="win-icon">♛</div><h2>Alle Kronen gefunden!</h2><p id="win-detail">Rätsel geschafft.</p><button class="btn primary" id="again">Nächstes Rätsel →</button></div></div>
+        <div class="board-shell"><div id="board" class="board" role="grid" tabindex="0" aria-label="Farbiges Queens-Raster. Mit Pfeiltasten navigieren, mit Leertaste markieren."></div><div id="win" class="win" hidden><div class="win-icon" aria-hidden="true">♛</div><h2>Alle Kronen gefunden!</h2><p id="win-detail">Rätsel geschafft.</p><button class="btn primary" id="again">Nächstes Rätsel →</button></div></div>
         <div id="message" class="notice" role="status" aria-live="polite">Einmal tippen = X · zweimal = Krone · dreimal = leer.</div>
         <div class="buttons"><button id="undo" class="btn" disabled>↶ Rückgängig</button><button id="reset" class="btn">⟳ Neustart</button><button id="hint" class="btn">✦ Hinweis</button></div>
       </section>
@@ -56,7 +141,7 @@
         <div class="rule"><div class="rule-icon">↕</div><div><strong>Eine Krone je Spalte</strong><p>Jede senkrechte Spalte braucht ebenfalls genau eine Krone.</p></div></div>
         <div class="rule"><div class="rule-icon">▦</div><div><strong>Eine Krone je Farbregion</strong><p>Jede zusammenhängende farbige Fläche enthält genau eine Krone.</p></div></div>
         <div class="rule"><div class="rule-icon">✕</div><div><strong>Kronen dürfen sich nicht berühren</strong><p>Auch diagonal benachbarte Felder sind tabu. Weit entfernte Diagonalen sind erlaubt.</p></div></div>
-        <div class="tip"><strong>💡 Bedienung</strong>Tippe ein Feld an: leer → X → 👑 → leer. Mit Rechtsklick oder langem Drücken setzt du direkt eine Krone. X bedeutet: Hier kann keine Krone stehen.</div>
+        <div class="tip"><strong>💡 Bedienung</strong>Tippe einmal für ein X, zweimal für eine <span id="piece-example"></span> und dreimal, um das Feld zu leeren. Mit Rechtsklick oder langem Drücken setzt du die Figur direkt.</div>
         <div class="settings"><label class="setting">Regelverstöße hervorheben<input id="autocheck" type="checkbox" checked></label><label class="setting">Ungültige Felder automatisch mit X markieren<input id="autox" type="checkbox"></label></div>
         <button id="new" class="new">+ Neues Rätsel erzeugen</button>
       </div><div class="foot">Eigenständige Interpretation der Queens-Regeln · Keine Verbindung zu LinkedIn</div></aside>
@@ -70,6 +155,55 @@
     const settings={easy:{size:6,limits:[1,1]},medium:{size:7,limits:[1,2,2]},hard:{size:8,limits:[1,2,2,2]}};
     const palette=['#f8dce7','#e9dffa','#d4e9ec','#f7e5c8','#e3eccf','#f5d9cd','#d5e7da','#f2e1f0','#dde6f7','#f1eccb'];
     let level='easy',edition=1,puzzle,states=[],history=[],cells=[],startedAt=null,priorMs=0,ticker=null,finished=false,checked=true,autoX=false,hints=0,hintCell=-1,hintTimeout=null,keyboardCell=-1,longPressTimer=null,longPressConsumed=false;
+
+    const themes={
+      queens:{name:'Queens',one:'Krone',many:'Kronen',title:'Queens – Das Kronenrätsel',icon:'crown'},
+      mewdoku:{name:'Mewdoku',one:'Katze',many:'Katzen',title:'Mewdoku – Das Katzenrätsel',icon:'cat'}
+    };
+    const storageKey='spielewelt-queens-theme';
+    const choices=document.querySelectorAll('[data-choice]');
+    let theme=themes.queens;
+    function piece(){
+      const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      const use=document.createElementNS(svg.namespaceURI,'use');
+      svg.setAttribute('class','piece');
+      svg.setAttribute('aria-hidden','true');
+      use.setAttribute('href','#'+theme.icon);
+      svg.append(use);
+      return svg;
+    }
+    function applyTheme(key){
+      theme=themes[key];
+      document.body.dataset.theme=key;
+      document.title=theme.title;
+      document.querySelector('meta[name="theme-color"]').content=key==='mewdoku'?'#d3f0e5':'#f7f5fb';
+      for(const button of choices)button.setAttribute('aria-pressed',String(button.dataset.choice===key));
+      const {name,one,many}=theme;
+      document.querySelector('.brand').textContent=name;
+      document.querySelector('.tagline').textContent='Eine '+one+' pro Farbe, Zeile und Spalte';
+      document.querySelector('.game').setAttribute('aria-label',name+'-Spiel');
+      board.setAttribute('aria-label',name+'-Raster. Mit Pfeiltasten navigieren, mit Leertaste markieren.');
+      document.querySelector('h1').textContent='Setze die '+many;
+      $('piece-count').textContent=many;
+      document.querySelector('.win h2').textContent='Alle '+many+' gefunden!';
+      document.querySelector('.side-card h2').textContent='So spielt man '+name;
+      for(const el of document.querySelectorAll('.logo,.win-icon'))el.replaceChildren(piece());
+      $('piece-example').replaceChildren(piece(),' '+one);
+      for(const el of document.querySelectorAll('.rule strong,.rule p')){
+        el.dataset.original??=el.textContent;
+        el.textContent=el.dataset.original.replaceAll('Kronen',many).replaceAll('Krone',one);
+      }
+      if(puzzle){
+        render();
+        updateMessage();
+        if(finished)updateWinDetail();
+      }
+    }
+    for(const button of choices)button.addEventListener('click',()=>{
+      const key=button.dataset.choice;
+      applyTheme(key);
+      try{localStorage.setItem(storageKey,key);}catch{}
+    });
 
     function randomMaker(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
     function hash(str){let h=2166136261;for(const ch of str){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
@@ -145,7 +279,23 @@
     function updateTime(){$('time').textContent=timeFormat(elapsed());}
     function startClock(){if(startedAt===null&&!finished){startedAt=Date.now();if(ticker===null)ticker=setInterval(updateTime,350);}}
     function stopClock(){if(startedAt!==null){priorMs+=Date.now()-startedAt;startedAt=null;}if(ticker!==null){clearInterval(ticker);ticker=null;}updateTime();}
-    function say(text,type=''){$('message').textContent=text;$('message').className='notice'+(type?' '+type:'');}
+    const messages={
+      start:()=>`Einmal tippen = X · zweimal = ${theme.one} · dreimal = leer.`,
+      won:()=>'Alle Zeilen, Spalten und Regionen sind korrekt besetzt!',
+      conflict:()=>`Einige ${theme.many} verletzen die Regeln.`,
+      placed:()=>theme.one+' gesetzt.',
+      excluded:()=>'Feld ausgeschlossen.',
+      removed:()=>'Markierung entfernt.',
+      undo:()=>'Letzte Änderung rückgängig gemacht.',
+      misplaced:()=>`Diese ${theme.one} steht falsch. Prüfe ihre Zeile und Region.`,
+      hint:()=>`In das gelb umrandete Feld gehört eine ${theme.one}.`
+    };
+    let message='start';
+    function updateMessage(){$('message').textContent=messages[message]();}
+    function say(key,type=''){
+      message=key;updateMessage();
+      $('message').className='notice'+(type?' '+type:'');
+    }
 
     function loadPuzzle(){
       stopClock();startedAt=null;priorMs=0;finished=false;hints=0;history=[];keyboardCell=-1;hintCell=-1;
@@ -173,7 +323,7 @@
       }
       board.appendChild(fragment);
       $('edition').textContent='Rätsel '+String(edition).padStart(2,'0');$('total').textContent=' / '+n;$('level').value=level;
-      $('win').hidden=true;updateTime();render();say('Einmal tippen = X · zweimal = Krone · dreimal = leer.');
+      $('win').hidden=true;updateTime();render();say('start');
     }
 
     function queenPositions(){const result=[];for(let i=0;i<states.length;i++)if(states[i]===2)result.push(i);return result;}
@@ -200,8 +350,16 @@
         if(value===1)crosses++;
         cell.classList.toggle('queen',value===2);cell.classList.toggle('auto',derived);
         cell.classList.toggle('conflict',bad.has(i));cell.classList.toggle('hint',hintCell===i);cell.classList.toggle('keyboard',keyboardCell===i);
-        mark.textContent=value===2?'👑':(value===1||derived?'×':'');
-        cell.setAttribute('aria-label',`Zeile ${Math.floor(i/puzzle.size)+1}, Spalte ${i%puzzle.size+1}, Region ${puzzle.regions[i]+1}: `+(value===2?'Krone':(value===1?'X':(derived?'automatisch X':'leer'))));
+        if(value===2){
+          if(mark.dataset.icon!==theme.icon){
+            mark.replaceChildren(piece());
+            mark.dataset.icon=theme.icon;
+          }
+        }else{
+          mark.textContent=value===1||derived?'×':'';
+          delete mark.dataset.icon;
+        }
+        cell.setAttribute('aria-label',`Zeile ${Math.floor(i/puzzle.size)+1}, Spalte ${i%puzzle.size+1}, Region ${puzzle.regions[i]+1}: `+(value===2?theme.one:(value===1?'X':(derived?'automatisch X':'leer'))));
       }
       $('crowns').textContent=crowns.length;$('crosses').textContent=crosses;
       $('progress').style.width=Math.min(100,100*crowns.length/puzzle.size)+'%';$('undo').disabled=history.length===0||finished;
@@ -210,18 +368,21 @@
     function checkWin(){
       const crowns=queenPositions();if(crowns.length!==puzzle.size||conflictingQueens().size)return false;
       finished=true;stopClock();render();window.Highscore?.submit({game:'queens',level,time:elapsed()});
-      $('win-detail').textContent=`${puzzle.size} Kronen in ${timeFormat(elapsed())}`+(hints?` · ${hints} Hinweis${hints===1?'':'e'}`:' · ohne Hinweise')+'.';
-      $('win').hidden=false;say('Alle Zeilen, Spalten und Regionen sind korrekt besetzt!','success');return true;
+      updateWinDetail();
+      $('win').hidden=false;say('won','success');return true;
+    }
+    function updateWinDetail(){
+      $('win-detail').textContent=`${puzzle.size} ${theme.many} in ${timeFormat(elapsed())}`+(hints?` · ${hints} Hinweis${hints===1?'':'e'}`:' · ohne Hinweise')+'.';
     }
     function setCell(index,value){
       if(finished||states[index]===value)return;
       history.push([...states]);states[index]=value;startClock();
       const conflicts=render();if(checkWin())return;
-      if(conflicts.size)say('Achtung: Einige Kronen verletzen die Regeln.','error');
-      else say(value===2?'Krone gesetzt.':value===1?'Feld ausgeschlossen.':'Markierung entfernt.');
+      if(conflicts.size)say('conflict','error');
+      else say(value===2?'placed':value===1?'excluded':'removed');
     }
     function cycle(index){setCell(index,(states[index]+1)%3);}
-    function undo(){if(!history.length||finished)return;states=history.pop();render();say('Letzte Änderung rückgängig gemacht.');}
+    function undo(){if(!history.length||finished)return;states=history.pop();render();say('undo');}
     function reset(){loadPuzzle();}
     function hint(){
       if(finished)return;
@@ -229,7 +390,7 @@
       const target=misplaced!==undefined?misplaced:puzzle.solution.map((c,row)=>row*puzzle.size+c).find(i=>states[i]!==2);
       if(target===undefined)return;
       hints++;hintCell=target;render();
-      say(misplaced!==undefined?'Diese Krone steht falsch. Prüfe ihre Zeile und Region.':'In diesem gelb umrandeten Feld gehört eine Krone.');
+      say(misplaced!==undefined?'misplaced':'hint');
       if(hintTimeout!==null)clearTimeout(hintTimeout);
       hintTimeout=setTimeout(()=>{hintCell=-1;hintTimeout=null;render();},2600);
     }
@@ -248,6 +409,9 @@
     $('level').addEventListener('change',event=>{level=event.target.value;edition=1;loadPuzzle();});
     $('autocheck').addEventListener('change',event=>{checked=event.target.checked;render();});
     $('autox').addEventListener('change',event=>{autoX=event.target.checked;render();});
+    let initialTheme='queens';
+    try{if(localStorage.getItem(storageKey)==='mewdoku')initialTheme='mewdoku';}catch{}
+    applyTheme(initialTheme);
     loadPuzzle();
     window.queensTest={createPuzzle,countSolutions,buildRegions,queenPermutation,neighborCells,settings};
   })();
